@@ -1,6 +1,7 @@
 name: Publish Books by People
 
 on:
+  workflow_dispatch:
   push:
     branches: [books-by-people]
     paths:
