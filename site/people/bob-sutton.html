@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob Sutton — recommended books</title>
+<meta name="description" content="Books recommended by Bob Sutton, psychologist. 23 books.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Crect x=%279%27 y=%279%27 width=%274%27 height=%2715%27 rx=%27.6%27 fill=%27%23f4f2ed%27/%3E%3Crect x=%2714%27 y=%277.6%27 width=%274%27 height=%2716.4%27 rx=%27.6%27 fill=%27%23ffd400%27/%3E%3Crect x=%2719%27 y=%279%27 width=%274%27 height=%2715%27 rx=%27.6%27 fill=%27%23f4f2ed%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../shelf.css">
+</head>
+<body>
+<div class="wrap">
+<a class="back-link" href="../">&#8592; Back to people</a>
+<div class="person-head">
+  <div class="big-ph">BS</div>
+  <div>
+    <h1>Bob Sutton</h1>
+    <p class="role">psychologist</p>
+    <p class="bio">Bob Sutton is a psychologist.</p>
+    <div class="meta"><span class="count">23 books</span><span class="tag">Psychology</span></div>
+  </div>
+</div>
+<section class="shelf-band">
+  <div class="shelf-inner"><h2>Their shelf</h2></div>
+  <div id="fit">
+    <main id="viewport" tabindex="0" aria-label="Shelf of recommended books. Arrow keys browse, Enter opens the book in the middle.">
+      <div id="probe" aria-hidden="true"></div>
+      <div id="tape" aria-hidden="true"></div>
+      <div id="empty" hidden><p>No books.</p></div>
+    </main>
+  </div>
+  <div class="shelf-inner">
+  <div id="shelf-nav">
+    <button id="shelf-prev" aria-label="Previous book"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg></button>
+    <button id="shelf-next" aria-label="Next book"><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg></button>
+  </div>
+  <p id="shelf-live" class="sr-only" aria-live="polite"></p>
+  </div>
+</section>
+<script>window.PBOOKS=[{"key":"bloodpowderandresidue","title":"Blood, Powder, and Residue","author":"Beth A. Bechky","cover":"https://m.media-amazon.com/images/P/0691234280.01.L.jpg","year":""},{"key":"creativeactsforcuriouspeople","title":"Creative Acts for Curious People","author":"Sarah Stein Greenberg, Stanford d.school","cover":"https://img.readthistwice.com/unsafe/0x0/books/84b7cbda-9706-48d1-af90-f14cdae53660.jpg","year":""},{"key":"creativityinctheexpandededitionovercomingtheunseenforcesthatstandinthewayoftrueinspiration","title":"Creativity, Inc. (The Expanded Edition): Overcoming the Unseen Forces That Stand in the Way of True Inspiration","author":"Ed Catmull","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/be/83/88/be8388e1-8eed-0403-49e9-12ed154db17f/9780679644507.d.jpg/1000x1000bb.jpg","year":"2014"},{"key":"gettingalong","title":"Getting Along","author":"Amy Gallo","cover":"https://m.media-amazon.com/images/P/1647821061.01.L.jpg","year":""},{"key":"giveandtakearevolutionaryapproachtosuccess","title":"Give and Take: A Revolutionary Approach to Success","author":"Adam Grant","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/7c/05/60/7c056026-78c5-5b88-6349-71aa82c9f45c/9781101622841.d.jpg/1000x1000bb.jpg","year":"2013"},{"key":"howtoraisekidswhoarentassholessciencebasedstrategiesforbetterparentingfromtotstoteens","title":"How to Raise Kids Who Aren't Assholes: Science-Based Strategies for Better Parenting, from Tots to Teens","author":"Melinda Wenner Moyer","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/b2/9b/8b/b29b8b1c-4d74-5a9a-a1b9-10f1282a520e/9780593086940.d.jpg/1000x1000bb.jpg","year":""},{"key":"humorseriously","title":"Humor, Seriously","author":"Jennifer Aaker","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/78/ff/ca/78ffcaf7-02bb-620d-c094-74af0dcabfd6/9780593135297.d.jpg/1000x1000bb.jpg","year":""},{"key":"influencethepsychologyofpersuasionrevisededition","title":"Influence: The Psychology of Persuasion, Revised Edition","author":"Robert B. Cialdini, PhD","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/06/f2/4b/06f24b38-6ed3-de20-37f1-9046a762b657/9780062937674.jpg/1000x1000bb.jpg","year":"2006"},{"key":"loonshotshowtonurturethecrazyideasthatwinwarscurediseasesandtransformindustries","title":"Loonshots: How to Nurture the Crazy Ideas That Win Wars, Cure Diseases, and Transform Industries","author":"Safi Bahcall","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/f0/d0/ea/f0d0ea0e-0365-9f67-7453-7e6d7c470422/9781250185976.jpg/1000x1000bb.jpg","year":"2019"},{"key":"noise","title":"Noise","author":"Daniel Kahneman","cover":"https://m.media-amazon.com/images/P/0008480168.01.L.jpg","year":""},{"key":"onwritingamemoirofthecraftbystephenking20001003","title":"On Writing: A Memoir of the Craft by Stephen King (2000-10-03)","author":"Stephen King","cover":"https://m.media-amazon.com/images/P/1982159375.01.L.jpg","year":"2002"},{"key":"openplan","title":"Open Plan","author":"Jennifer Kaufmann-Buhler","cover":"https://m.media-amazon.com/images/P/1350044725.01.L.jpg","year":""},{"key":"orbitingthegianthairball","title":"Orbiting the Giant Hairball","author":"Gordon Mackenzie","cover":"https://img.readthistwice.com/unsafe/0x0/books/0e3f8abf-e0d7-4660-8a81-e11676547d82.jpg","year":""},{"key":"profoundsimplicity","title":"Profound Simplicity","author":"unknown author","cover":"https://img.readthistwice.com/unsafe/0x0/books/dd783c94-0db4-4c83-83c7-72e907829fb2.jpg","year":""},{"key":"rangewhygeneraliststriumphinaspecializedworld","title":"Range: Why Generalists Triumph in a Specialized World","author":"David Epstein","cover":"https://fromthegreats.com/assets/images/books/range.jpg","year":"2019"},{"key":"remoteworkrevolutionsucceedingfromanywhere","title":"Remote Work Revolution: Succeeding from Anywhere","author":"Tsedal Neeley","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/f5/ba/d4/f5bad45a-2d24-25ce-a507-889014e7d4c5/9780063068322.jpg/1000x1000bb.jpg","year":""},{"key":"seeingaroundcorners","title":"Seeing Around Corners","author":"Rita McGrath","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/2b/91/52/2b9152fa-d8f0-536d-5bdd-1b325bef3e39/9780358018971.jpg/1000x1000bb.jpg","year":""},{"key":"startupscaleupscrewup","title":"Startup, Scaleup, Screwup","author":"Jurgen Appelo","cover":"https://m.media-amazon.com/images/P/1119526795.01.L.jpg","year":""},{"key":"subtract","title":"Subtract","author":"Leidy Klotz","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/76/e2/23/76e22367-b25b-1e96-1405-6a2ca5397fbf/9781250249937.jpg/1000x1000bb.jpg","year":""},{"key":"thedevilsfinancialdictionary","title":"The Devil's Financial Dictionary","author":"Jason Zweig","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication111/v4/1c/a7/90/1ca79062-e10e-ab90-e12f-30d540f17f84/9781610396066.jpg/1000x1000bb.jpg","year":""},{"key":"themicrostresseffect","title":"The Microstress Effect","author":"Rob Cross, Karen Dillon","cover":"https://img.readthistwice.com/unsafe/0x0/books/395c4fea-3733-4989-ac92-363553d209c0.jpg","year":""},{"key":"thewarforkindness","title":"The War for Kindness","author":"Jamil Zaki","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/1c/18/8a/1c188a15-b7a7-57d7-76cc-d962c29dcc09/9780451499264.d.jpg/1000x1000bb.jpg","year":""},{"key":"whenthescientificsecretsofperfecttiming","title":"When: The Scientific Secrets of Perfect Timing","author":"Daniel H. Pink","cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/fb/1a/0f/fb1a0f48-e762-efbb-c9d0-758e7f2c1418/9780735210646.jpg/1000x1000bb.jpg","year":""}];</script>
+<script src="../shelf.js"></script>
+</div>
+<footer>
+  Data compiled from <a href="https://www.readby.co" target="_blank" rel="noopener">readby.co</a> and <a href="https://fromthegreats.com" target="_blank" rel="noopener">From The Greats</a> (CC BY 4.0). Recommendations are sourced from public statements; covers via Open Library and publishers.
+</footer>
+</body>
+</html>

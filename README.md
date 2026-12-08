@@ -1,5 +1,25 @@
 # Bookshelf
 
+## Books by People preview
+
+The public discovery catalog is in `site/`. Preview it with
+`python -m http.server 8787 --bind 127.0.0.1 --directory site`.
+
+Catalog metadata and bundled portraits are served from `site/`. Other
+portraits and covers use public image URLs and have text fallbacks. The
+public catalog shows book details and recommendations for each shelf item.
+
+The `books-by-people` branch contains the public catalog. Its Pages workflow
+publishes `site/` at `https://abhijitdalal26.github.io/bookshelf/` once the
+repository uses GitHub Actions as its Pages source. If the `github-pages`
+environment restricts deployments by branch, allow `books-by-people`.
+The personal shelf continues to use its existing Vercel project.
+
+Refresh Abhijit’s Picks with
+`node scripts/import-public-picks.js <personal-shelf-app-directory>`.
+The importer filters the personal AI & ML section and exports public
+metadata, leaving the original PDFs, paths, and account data outside `site/`.
+
 A 3D bookshelf for your own PDF library. Scroll along a shelf of CSS-3D spines, hover to see a
 cover, click to open the book page, and read it in the browser with highlights and notes.
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books — Books by People</title>
+<meta name="description" content="Every book recommended by the people worth following, ranked by how many recommend it.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a0a0a%27/%3E%3Crect x=%279%27 y=%279%27 width=%274%27 height=%2715%27 rx=%27.6%27 fill=%27%23f4f2ed%27/%3E%3Crect x=%2714%27 y=%277.6%27 width=%274%27 height=%2716.4%27 rx=%27.6%27 fill=%27%23ffd400%27/%3E%3Crect x=%2719%27 y=%279%27 width=%274%27 height=%2715%27 rx=%27.6%27 fill=%27%23f4f2ed%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="./" aria-label="Books by People home">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Books by People</span>
+  </a>
+  <div class="controls">
+    <nav class="navlinks" aria-label="Sections">
+      <a href="./">People</a>
+      <a href="books.html" class="on" aria-current="page">Books</a>
+
+    </nav>
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L16.5 16.5"/>
+      </svg>
+      <input id="search" type="search" placeholder="Search books…" aria-label="Search books">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-head">
+    <h1>Most recommended books.</h1>
+    <p class="sub">Search by title or author, or browse the books with the most recommendations.</p>
+    <p class="stats" id="book-stats"></p>
+  </div>
+
+  <section class="block">
+    <div class="books-grid" id="books-grid"></div>
+  </section>
+</div>
+
+<div id="bookview" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="bv-title" inert>
+  <div class="inner">
+    <div class="bv-top"><button id="bv-close">Close details</button></div>
+    <div class="bv-grid">
+      <div class="bv-cover" id="bv-cover"></div>
+      <div class="bv-info">
+        <h2 id="bv-title"></h2>
+        <p class="ba" id="bv-author"></p>
+        <p class="bn" id="bv-year"></p>
+        <p class="bd" id="bv-desc"></p>
+        <p class="bn" id="bv-metadata" hidden><a id="bv-metadata-link" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+    <section class="bv-recommendations" id="bv-recommendations" aria-labelledby="bv-recs-heading">
+      <h3 id="bv-recs-heading">Recommended by</h3>
+      <div id="bv-recs"></div>
+      <p class="bn" id="bv-picks" hidden>On <a href="people/abhijits-picks.html">Abhijit&rsquo;s Picks</a></p>
+    </section>
+  </div>
+</div>
+
+<footer>
+  Data compiled from <a href="https://www.readby.co" target="_blank" rel="noopener">readby.co</a> and <a href="https://fromthegreats.com" target="_blank" rel="noopener">From The Greats</a> (CC BY 4.0). Recommendations are sourced from public statements; covers via Open Library and publishers. This is an independent project, not affiliated with either site.
+  <p><a href="people/abhijits-picks.html">Abhijit&rsquo;s Picks</a></p>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="data/recs.js"></script>
+<script src="data/picks.js"></script>
+<script src="site.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const d = window.DATA || { books: [] };
+    const el = document.getElementById('book-stats');
+    if (el) el.textContent = `${d.books.length.toLocaleString()} books`;
+  });
+</script>
+</body>
+</html>
