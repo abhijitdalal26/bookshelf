@@ -8,6 +8,9 @@ cover, click to open the book page, and read it in the browser with highlights a
 ▶ [Watch the demo (1 min)](docs/demo.mp4) · Live: [readwithabhijit.vercel.app](https://readwithabhijit.vercel.app)
 (you can browse the shelf; opening the books needs the owner's Google sign-in)
 
+Public catalog: [Books by People](https://abhijitdalal26.github.io/bookshelf/) — book picks from
+public figures, served from the `books-by-people` branch via GitHub Pages.
+
 Plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies.
 
 ## Features
