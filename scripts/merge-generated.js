@@ -19,7 +19,7 @@ function loadAssignment(file, name) {
 }
 
 const gen = new Map();
-for (const f of fs.readdirSync(GEN_DIR).filter(f => /^out-.*\.jsonl$/.test(f))) {
+for (const f of fs.readdirSync(GEN_DIR).filter(f => /^out2?-.*\.jsonl$/.test(f))) {
   for (const line of fs.readFileSync(path.join(GEN_DIR, f), 'utf8').split('\n')) {
     if (!line.trim()) continue;
     try {
