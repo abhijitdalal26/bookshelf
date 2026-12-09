@@ -676,7 +676,8 @@ window.ABHIJIT_PICKS = [
     "year": 2008,
     "cover": "https://covers.openlibrary.org/b/id/6716065-M.jpg",
     "d": "A classic guide to doing and presenting research. It covers finding a topic and a research question, building arguments from claims, reasons and evidence, anticipating objections, planning drafts and writing clearly for readers.",
-    "category": "Papers"
+    "category": "Papers",
+    "metadataUrl": "https://en.wikipedia.org/wiki/The_Craft_of_Research"
   },
   {
     "key": "abhijit-828629164879fe25",
