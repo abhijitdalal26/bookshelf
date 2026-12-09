@@ -181,17 +181,19 @@
       document.getElementById('bv-year').textContent = b.year || pick?.year || '';
       const de = document.getElementById('bv-desc');
       const savedDescription = b.d || pick?.d || '';
-      const shortDescription = savedDescription.trim().split(/\s+/).length < 75;
+      const wordCount = text => text.trim().split(/\s+/).filter(Boolean).length;
+      const savedWords = wordCount(savedDescription);
+      const shortDescription = savedWords < 45 &&
+        (savedDescription.match(/[.!?](?=\s+[A-Z“"]|$)/g) || []).length <= 2;
+      const savedMetadataUrl = b.metadataUrl || pick?.metadataUrl;
       de.textContent = savedDescription;
       de.hidden = !de.textContent;
       const metadata = document.getElementById('bv-metadata');
       const metadataLink = document.getElementById('bv-metadata-link');
-      metadata.hidden = !b.metadataUrl && !!de.textContent && !!(b.year || pick?.year);
-      if (!metadata.hidden) {
-        const query = new URLSearchParams({ title: b.title, author: b.author || '' });
-        metadataLink.href = b.metadataUrl || 'https://openlibrary.org/search?' + query;
-        metadataLink.textContent = b.metadataUrl ? 'Publication details' : 'Look up this book on Open Library';
-      }
+      metadata.hidden = false;
+      const query = new URLSearchParams({ title: b.title, author: b.author || '' });
+      metadataLink.href = savedMetadataUrl || 'https://openlibrary.org/search?' + query;
+      metadataLink.textContent = savedMetadataUrl ? 'Publication details' : 'Look up this book on Open Library';
       document.getElementById('bv-recs-heading').hidden = !recs.length;
       document.getElementById('bv-picks').hidden = !pick;
       document.getElementById('bv-recommendations').hidden = !recs.length && !pick;
@@ -227,7 +229,7 @@
       }
       if (grid) history.replaceState(null, '', '#book/' + encodeURIComponent(key));
       document.getElementById('bv-close').focus({ preventScroll: true });
-      if (shortDescription || !(b.year || pick?.year) || !(b.cover || pick?.cover)) {
+      if (shortDescription || !savedMetadataUrl || !(b.year || pick?.year) || !(b.cover || pick?.cover)) {
         metadataRequest = new AbortController();
         const { signal } = metadataRequest;
         if (!de.textContent) {
@@ -238,12 +240,13 @@
           .then(details => {
             if (signal.aborted) return;
             const sourcedDescription = details?.description || '';
-            de.textContent = shortDescription && sourcedDescription.length > savedDescription.length
+            const longerDescription = shortDescription &&
+              wordCount(sourcedDescription) >= Math.max(45, savedWords + 20);
+            de.textContent = sourcedDescription && (!savedDescription || longerDescription)
               ? sourcedDescription : savedDescription || 'Description unavailable.';
             document.getElementById('bv-year').textContent = b.year || pick?.year || details?.year || '';
             if (!b.cover && !pick?.cover && details?.cover) cover.innerHTML = coverHTML({ ...b, cover: details.cover }, 'eager');
-            if (!b.metadataUrl && details?.url) {
-              metadata.hidden = false;
+            if (!savedMetadataUrl && details?.url) {
               metadataLink.href = details.url;
               metadataLink.textContent = 'Open Library record';
             }

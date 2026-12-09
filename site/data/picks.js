@@ -499,7 +499,8 @@ window.ABHIJIT_PICKS = [
     "year": 1935,
     "cover": "https://covers.openlibrary.org/b/id/809472-M.jpg",
     "d": "Volume one of Durant's eleven-volume series covers the early civilisations of the Near East, India, China and Japan, with a preliminary look at early human culture. It surveys religion, philosophy, art and society as well as politics. It is a very large, readable general history.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://books.apple.com/us/book/our-oriental-heritage/id436767246"
   },
   {
     "key": "abhijit-8acf05e064880964",
@@ -614,7 +615,8 @@ window.ABHIJIT_PICKS = [
     "year": 1950,
     "cover": "https://covers.openlibrary.org/b/id/7434865-M.jpg",
     "d": "Volume four surveys roughly 325 to 1300 across Christian, Islamic and Jewish worlds, plus Byzantium and medieval Europe. It looks at religion, art, scholarship and daily life. It is among the longest in the series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://archive.org/details/ageoffaith0000will_k6d3"
   },
   {
     "key": "abhijit-c3c03782fd9bc845",
