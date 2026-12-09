@@ -50,12 +50,12 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-63096ac4bfc3d803",
     "title": "Basic Law for the Federal Republic of Germany",
-    "author": "",
+    "author": "Parliamentary Council of Germany",
     "year": 1949,
     "cover": "",
     "d": "Germany's constitution, called the Basic Law. It opens with fundamental rights, then sets out the federal structure, the Bundestag, Bundesrat, President, Chancellor, and the Federal Constitutional Court.",
     "category": "Reference",
-    "metadataUrl": "https://openlibrary.org/works/OL10780951W"
+    "metadataUrl": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz/"
   },
   {
     "key": "beherenow",
@@ -80,7 +80,7 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-baa8659e0c221e4a",
     "title": "Bhagavad Gita",
-    "author": "",
+    "author": "Vyasa (traditional attribution)",
     "year": "1944",
     "cover": "https://covers.openlibrary.org/b/id/11157767-M.jpg",
     "d": "The Bhagavad Gita, a Hindu scripture that is a dialogue between the warrior Arjuna and Krishna on the eve of battle. This edition is in Hindi, and the text covers duty, action, devotion and the nature of the self.",
@@ -170,59 +170,62 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-d86a48da3eee54d5",
     "title": "Constitution of China",
-    "author": "",
+    "author": "National People’s Congress",
     "year": 1982,
     "cover": "",
     "d": "The text of China's constitution, covering its preamble, general principles, citizens' rights and duties, the structure of state organs and national symbols. Useful as a primary source for how the state is organized.",
     "category": "Reference",
-    "metadataUrl": "https://openlibrary.org/works/OL36034277W"
+    "metadataUrl": "https://english.court.gov.cn/2015-12/21/c_766234.htm"
   },
   {
     "key": "abhijit-2680dd560eee56c5",
     "title": "Constitution of France",
-    "author": "",
+    "author": "Government of France (constitutional draft)",
     "year": 1958,
     "cover": "https://covers.openlibrary.org/b/id/9863320-M.jpg",
     "d": "The text of the French constitution of the Fifth Republic, covering sovereignty, the President, the Government, Parliament, the judiciary and the Constitutional Council. It defines the semi-presidential system.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://www.elysee.fr/en/french-presidency/constitution-of-4-october-1958"
   },
   {
     "key": "abhijit-5bc86a4f74780933",
     "title": "Constitution of India",
-    "author": "",
+    "author": "Constituent Assembly of India",
     "year": 1950,
     "cover": "https://covers.openlibrary.org/b/id/4053200-M.jpg",
     "d": "The text of India's constitution, one of the longest in the world. It covers the preamble, fundamental rights, directive principles, the Union and states, Parliament, the judiciary, emergency provisions and amendment procedure, plus schedules.",
     "category": "Reference",
-    "metadataUrl": "https://openlibrary.org/works/OL4259307W"
+    "metadataUrl": "https://www.indiacode.nic.in/bitstream/123456789/16124/1/the_constitution_of_india.pdf"
   },
   {
     "key": "abhijit-2868389764b49bf1",
     "title": "Constitution of Japan",
-    "author": "",
+    "author": "Government of Japan and Allied occupation authorities (drafting)",
     "year": 1947,
     "cover": "",
     "d": "The post-war constitution of Japan. It defines the Emperor as a symbol of the state, renounces war in Article 9, lists the rights and duties of the people, and sets out the Diet, Cabinet, judiciary and local government. It is relatively short.",
     "category": "Reference",
-    "metadataUrl": "https://openlibrary.org/works/OL36021384W"
+    "metadataUrl": "https://www.ndl.go.jp/constitution/e/outline/00outline.html"
   },
   {
     "key": "abhijit-4f6c8a18dfb7697e",
     "title": "Constitution of Russia",
-    "author": "",
+    "author": "Russian Constitutional Conference (drafting)",
     "year": 1993,
     "cover": "https://covers.openlibrary.org/b/id/10375406-M.jpg",
     "d": "The text of the Russian Federation's constitution. It covers the foundations of the constitutional system, rights and freedoms, the federal structure, the President, the Federal Assembly, the Government and the judiciary.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://publications.hse.ru/en/articles/1113829161"
   },
   {
     "key": "abhijit-d739f2982274d7d7",
     "title": "Constitution of the United States",
-    "author": "",
+    "author": "United States Constitutional Convention",
     "year": 1787,
     "cover": "https://covers.openlibrary.org/b/id/10375406-M.jpg",
     "d": "The US Constitution, covering the separation of powers among Congress, the President and the courts, federalism, and the amendment process. It also includes the amendments, with the Bill of Rights as the first ten.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://www.archives.gov/milestone-documents/constitution"
   },
   {
     "key": "abhijit-809e71fc970191fc",
@@ -426,10 +429,11 @@ window.ABHIJIT_PICKS = [
     "key": "abhijit-e795eaa72a0897f8",
     "title": "Large Language Models for Code Generation",
     "author": "Xinyun Chen",
-    "year": "",
+    "year": 2023,
     "cover": "",
     "d": "Lecture slides on using LLMs to generate code. They cover how code models are trained and evaluated, prompting and reasoning techniques, and ways to use execution feedback and self-debugging to improve results. Content is in slide form, so it is a high-level overview rather than a detailed treatment.",
-    "category": "Papers"
+    "category": "Papers",
+    "metadataUrl": "https://rdi.berkeley.edu/responsible-genai/f23"
   },
   {
     "key": "abhijit-53d62ef937fe87d7",
@@ -852,10 +856,11 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-a5b845736a32cb98",
     "title": "Webinar CocCoc Data Scientist, Data Analyst & Data Engineer",
-    "author": "",
-    "year": "",
+    "author": "Cốc Cốc (webinar organizer)",
+    "year": 2021,
     "cover": "",
     "d": "Slides from a webinar about the data career field, apparently comparing the roles of data scientist, data analyst and data engineer. Treat it as an overview of the roles rather than a technical reference.",
-    "category": "Papers"
+    "category": "Papers",
+    "metadataUrl": "https://blog.coccoc.com/sap-dien-ra-webinar-tim-hieu-ve-vi-data-scientist-data-analyst-data-engineer/"
   }
 ];
