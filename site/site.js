@@ -19,11 +19,14 @@
 
   const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function coverHTML(book, loading = 'lazy') {
+  function coverHTML(book, loading = 'lazy', thumbnail = false) {
     const fallback = `<span class="fc"${book.cover ? ' hidden' : ''}>${esc(book.title)}</span>`;
-    return book.cover
-      ? `<img src="${esc(book.cover)}" alt="Cover of ${esc(book.title)}" loading="${loading}" decoding="async" onerror="this.nextElementSibling.hidden = false; this.remove()">${fallback}`
-      : fallback;
+    if (!book.cover) return fallback;
+    const src = thumbnail
+      ? book.cover.replace(/^(https:\/\/covers\.openlibrary\.org\/b\/[^?]+)-L(\.jpg(?:\?.*)?)$/i, '$1-M$2')
+      : book.cover;
+    const retry = src !== book.cover ? ` data-full-cover="${esc(book.cover)}"` : '';
+    return `<img src="${esc(src)}"${retry} alt="Cover of ${esc(book.title)}" loading="${loading}" decoding="async" onerror="if (this.dataset.fullCover) { const url = this.dataset.fullCover; delete this.dataset.fullCover; this.src = url; } else { this.nextElementSibling.hidden = false; this.remove(); }">${fallback}`;
   }
 
   const inkPoints = [[150, 330, 0], [340, 600, 120], [250, 120, 220], [90, 760, 300],
@@ -75,23 +78,23 @@
     requestAnimationFrame(draw);
   }
 
-  function bookCard(book) {
+  function bookCard(book, firstRow) {
     return `<a class="book-card" href="#book/${esc(book.key)}" data-book="${esc(book.key)}">
-      <div class="cov">${coverHTML(book)}</div>
+      <div class="cov">${coverHTML(book, firstRow ? 'eager' : 'lazy', true)}</div>
       <div class="t">${esc(book.title)}</div>
       <div class="a">${esc(book.author)}</div>
       ${book.recommenders ? `<div class="n">${book.recommenders} ${book.recommenders === 1 ? 'reader' : 'readers'}</div>` : ''}
     </a>`;
   }
 
-  function portraitHTML(name, image) {
+  function portraitHTML(name, image, loading = 'lazy', priority = 'auto') {
     const initials = esc(name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
     return initials + (image
-      ? `<img src="${esc(image)}" alt="" loading="lazy" onerror="this.remove()">`
+      ? `<img src="${esc(image)}" alt="" loading="${loading}" fetchpriority="${priority}" decoding="async" onerror="this.remove()">`
       : '');
   }
 
-  function personCard(p, query) {
+  function personCard(p, query, index) {
     let excerpt = '';
     if (query && ![p.name, p.role].some(value => value?.toLowerCase().includes(query))) {
       const at = (p.bio || '').toLowerCase().indexOf(query);
@@ -104,7 +107,7 @@
       }
     }
     return `<a class="person-card" href="people/${esc(p.slug)}.html">
-      <div class="ph">${portraitHTML(p.name, p.image)}</div>
+      <div class="ph">${portraitHTML(p.name, p.image, index < 6 ? 'eager' : 'lazy', index < 2 ? 'high' : 'auto')}</div>
       <h3>${esc(p.name)}</h3>
       <div class="role">${esc(p.role || (p.fields || [])[0] || '')}</div>
       ${excerpt}<div class="count">${p.count} ${p.count === 1 ? 'book' : 'books'}</div>
@@ -135,7 +138,7 @@
         const rank = p => p.name.toLowerCase() === q ? 0 : p.name.toLowerCase().includes(q) ? 1 : 2;
         list.sort((a, b) => rank(a) - rank(b));
       }
-      grid.innerHTML = list.length ? list.map(p => personCard(p, q)).join('') : '<p class="empty">No people match your search.</p>';
+      grid.innerHTML = list.length ? list.map((person, index) => personCard(person, q, index)).join('') : '<p class="empty">No people match your search.</p>';
       countEl.textContent = list.length === D.people.length ? `${D.people.length} readers` : `${list.length} of ${D.people.length} readers`;
     }
     chips.addEventListener('click', e => {
@@ -308,10 +311,11 @@
     const categoriesByKey = new Map();
 
     function appendChunk() {
+      const firstChunk = shownCount === 0;
       const slice = allList.slice(shownCount, shownCount + CHUNK);
       shownCount += slice.length;
       const tmp = document.createElement('div');
-      tmp.innerHTML = slice.map(bookCard).join('');
+      tmp.innerHTML = slice.map((book, index) => bookCard(book, firstChunk && index < 6)).join('');
       while (tmp.firstChild) grid.appendChild(tmp.firstChild);
       if (shownCount < allList.length && !sentinel) {
         sentinel = document.createElement('div');

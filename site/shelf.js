@@ -36,11 +36,11 @@
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const aspectOf = () => 0.68;
 
-  function coverHTML(book) {
+  function coverHTML(book, centered) {
     const [bg, fg] = spineOf(book);
     return `<div class="art"><div class="fc" style="background:${bg};color:${fg};--band:${bandOf(book)}">` +
       `<b>${escapeHtml(cleanTitle(book.title))}</b><i>${escapeHtml(book.author || "")}</i></div>` +
-      (book.cover ? `<img src="${escapeHtml(book.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "") +
+      (book.cover ? `<img src="${escapeHtml(book.cover)}" alt="" loading="${centered ? 'eager' : 'lazy'}"${centered ? ' fetchpriority="high"' : ''} decoding="async" onerror="this.remove()">` : "") +
       `</div>`;
   }
 
@@ -203,7 +203,7 @@
       }
       const fresh = !b.vis;
       if (fresh) { b.el.style.visibility = ""; b.vis = true; }
-      if (!b.art) { b.art = true; b.cv.innerHTML = coverHTML(b.book); }
+      if (!b.art) { b.art = true; b.cv.innerHTML = coverHTML(b.book, Math.abs(c) < 0.5); }
       if (!force && !fresh && prevS === st.s && !moving && b.lift === want) continue;
 
       const o = Math.max(0, 1 - Math.abs(c));
