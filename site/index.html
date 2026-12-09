@@ -53,14 +53,13 @@
   <p><a href="people/abhijits-picks.html">Abhijit&rsquo;s Picks</a></p>
 </footer>
 
-<script src="data/data.js"></script>
-<script src="data/picks.js"></script>
+<script src="data/people.js"></script>
 <script src="site.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const d = window.DATA || { people: [], books: [], recCount: 0 };
+    const d = window.PEOPLE_INDEX;
     const el = document.getElementById('headline-stats');
-    if (el) el.textContent = `${d.people.length.toLocaleString()} readers · ${d.books.length.toLocaleString()} books · ${(d.recCount || 0).toLocaleString()} recommendations`;
+    if (el) el.textContent = `${d.people.length.toLocaleString()} readers · ${d.bookCount.toLocaleString()} books · ${(d.recCount || 0).toLocaleString()} recommendations`;
   });
 </script>
 </body>

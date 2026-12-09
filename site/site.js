@@ -1,11 +1,11 @@
 // Shared front-end for Books by People. Expects window.DATA from data/data.js.
 (function () {
-  const D = window.DATA || { people: [], books: [] };
+  const D = window.DATA || window.PEOPLE_INDEX || { people: [], books: [] };
   const siteRoot = new URL('.', document.currentScript.src);
   const picks = window.ABHIJIT_PICKS || [];
   const picksByKey = new Map(picks.map(book => [book.key, book]));
   const bookByKey = {}, personByKey = {};
-  D.books.forEach(b => bookByKey[b.key] = b);
+  (D.books || []).forEach(b => bookByKey[b.key] = b);
   for (const pick of picks) {
     bookByKey[pick.key] ||= { ...pick, recommenders: 0 };
   }
@@ -19,51 +19,11 @@
 
   const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function coverHTML(book) {
+  function coverHTML(book, loading = 'lazy') {
     const fallback = `<span class="fc"${book.cover ? ' hidden' : ''}>${esc(book.title)}</span>`;
     return book.cover
-      ? `<img src="${esc(book.cover)}" alt="Cover of ${esc(book.title)}" loading="lazy" onerror="this.nextElementSibling.hidden = false; this.remove()">${fallback}`
+      ? `<img src="${esc(book.cover)}" alt="Cover of ${esc(book.title)}" loading="${loading}" decoding="async" onerror="this.nextElementSibling.hidden = false; this.remove()">${fallback}`
       : fallback;
-  }
-
-  const inkPoints = [[150, 330, 0], [340, 600, 120], [250, 120, 220], [520, 160, 160],
-    [400, 250, 360], [260, 860, 450], [230, 470, 540]];
-  let inkFrame;
-
-  function showCover(box, book, animate) {
-    cancelAnimationFrame(inkFrame);
-    box.innerHTML = coverHTML(book);
-    if (!animate || !book.cover) return;
-
-    box.innerHTML = `<svg viewBox="0 0 474 711" role="img" aria-label="Cover of ${esc(book.title)}">
-      <defs>
-        <filter id="bv-ink-filter" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
-          <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <mask id="bv-ink-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1111">
-          <g filter="url(#bv-ink-filter)" fill="#fff" transform="scale(1 .79)">
-            ${inkPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0"/>`).join('')}
-          </g>
-        </mask>
-      </defs>
-      <image href="${esc(book.cover)}" width="474" height="711" preserveAspectRatio="xMidYMid slice" mask="url(#bv-ink-mask)"/>
-    </svg>`;
-    const image = box.querySelector('image');
-    image.addEventListener('error', () => {
-      if (box.contains(image)) box.innerHTML = coverHTML({ ...book, cover: '' });
-    }, { once: true });
-
-    const circles = box.querySelectorAll('circle');
-    const start = performance.now();
-    const draw = now => {
-      circles.forEach((circle, index) => {
-        const progress = Math.max(0, Math.min(1, (now - start - 520 - inkPoints[index][2]) / 1250));
-        circle.setAttribute('r', 720 * (1 - (1 - progress) ** 3));
-      });
-      if (now - start < 2400) inkFrame = requestAnimationFrame(draw);
-    };
-    inkFrame = requestAnimationFrame(draw);
   }
 
   function bookCard(book) {
@@ -82,12 +42,23 @@
       : '');
   }
 
-  function personCard(p) {
+  function personCard(p, query) {
+    let excerpt = '';
+    if (query && ![p.name, p.role].some(value => value?.toLowerCase().includes(query))) {
+      const at = (p.bio || '').toLowerCase().indexOf(query);
+      if (at >= 0) {
+        const start = Math.max(0, at - 36);
+        const end = Math.min(p.bio.length, at + query.length + 52);
+        excerpt = '<p class="match-note">' + (start ? '…' : '') + esc(p.bio.slice(start, at)) +
+          '<mark>' + esc(p.bio.slice(at, at + query.length)) + '</mark>' +
+          esc(p.bio.slice(at + query.length, end)) + (end < p.bio.length ? '…' : '') + '</p>';
+      }
+    }
     return `<a class="person-card" href="people/${esc(p.slug)}.html">
       <div class="ph">${portraitHTML(p.name, p.image)}</div>
       <h3>${esc(p.name)}</h3>
       <div class="role">${esc(p.role || (p.fields || [])[0] || '')}</div>
-      <div class="count">${p.count} ${p.count === 1 ? 'book' : 'books'}</div>
+      ${excerpt}<div class="count">${p.count} ${p.count === 1 ? 'book' : 'books'}</div>
     </a>`;
   }
 
@@ -111,7 +82,11 @@
         if (!q) return true;
         return (p.name + ' ' + (p.role || '') + ' ' + (p.bio || '')).toLowerCase().includes(q);
       });
-      grid.innerHTML = list.length ? list.map(personCard).join('') : '<p class="empty">No people match your search.</p>';
+      if (q) {
+        const rank = p => p.name.toLowerCase() === q ? 0 : p.name.toLowerCase().includes(q) ? 1 : 2;
+        list.sort((a, b) => rank(a) - rank(b));
+      }
+      grid.innerHTML = list.length ? list.map(p => personCard(p, q)).join('') : '<p class="empty">No people match your search.</p>';
       countEl.textContent = list.length === D.people.length ? `${D.people.length} readers` : `${list.length} of ${D.people.length} readers`;
     }
     chips.addEventListener('click', e => {
@@ -128,8 +103,11 @@
   function initBooks() {
     const grid = document.getElementById('books-grid');
     const search = document.getElementById('search');
+    const category = document.getElementById('book-category');
+    const bookStats = document.getElementById('book-stats');
     const view = document.getElementById('bookview');
     if (!view) return;
+    document.getElementById('bv-close').textContent = grid ? '← Back to books' : '← Back to shelf';
     let metadataRequest;
     let reveal;
     let opener;
@@ -145,7 +123,7 @@
       const pick = picksByKey.get(key);
       const recs = (recsByBook[key] || []).slice().sort((a, b2) => (b2.q ? 1 : 0) - (a.q ? 1 : 0));
       const cover = document.getElementById('bv-cover');
-      showCover(cover, { ...b, cover: b.cover || pick?.cover }, animate);
+      cover.innerHTML = coverHTML({ ...b, cover: b.cover || pick?.cover }, 'eager');
       document.getElementById('bv-title').textContent = b.title;
       document.getElementById('bv-author').textContent = b.author || '';
       document.getElementById('bv-year').textContent = b.year || pick?.year || '';
@@ -183,14 +161,14 @@
       view.scrollTop = 0;
       document.body.style.overflow = 'hidden';
       if (animate) {
-        const top = Math.max(0, origin.top);
-        const right = Math.max(0, innerWidth - origin.right);
-        const bottom = Math.max(0, innerHeight - origin.bottom);
-        const left = Math.max(0, origin.left);
-        const pivot = `${(origin.left + origin.right) / 2}px ${(origin.top + origin.bottom) / 2}px`;
+        const clip = [
+          Math.max(0, origin.top), Math.max(0, innerWidth - origin.right),
+          Math.max(0, innerHeight - origin.bottom), Math.max(0, origin.left),
+        ].map(edge => edge + 'px').join(' ');
+        view.style.transformOrigin = `${origin.left + origin.width / 2}px ${origin.top + origin.height / 2}px`;
         reveal = view.animate([
-          { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 5px)`, transform: 'rotate(-4.5deg)', transformOrigin: pivot },
-          { clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)', transformOrigin: pivot },
+          { clipPath: `inset(${clip} round 3px)`, transform: 'rotate(-4.5deg)' },
+          { clipPath: 'inset(0px round 0px)', transform: 'rotate(0deg)' },
         ], { duration: 1050, easing: 'cubic-bezier(.76,0,.18,1)' });
       }
       if (grid) history.replaceState(null, '', '#book/' + encodeURIComponent(key));
@@ -207,7 +185,7 @@
             if (signal.aborted) return;
             de.textContent = b.d || pick?.d || details?.description || 'Description unavailable.';
             document.getElementById('bv-year').textContent = b.year || pick?.year || details?.year || '';
-            if (!b.cover && !pick?.cover && details?.cover) showCover(cover, { ...b, cover: details.cover }, false);
+            if (!b.cover && !pick?.cover && details?.cover) cover.innerHTML = coverHTML({ ...b, cover: details.cover }, 'eager');
             if (!b.metadataUrl && details?.url) {
               metadata.hidden = false;
               metadataLink.href = details.url;
@@ -221,7 +199,6 @@
     function closeBook() {
       metadataRequest?.abort();
       reveal?.cancel();
-      cancelAnimationFrame(inkFrame);
       view.classList.remove('shown');
       view.inert = true;
       view.setAttribute('aria-hidden', 'true');
@@ -253,6 +230,8 @@
 
     let allList = [], shownCount = 0, sentinel = null, io = null;
     const CHUNK = 240;
+    const catalog = [...D.books].sort((a, b) => b.recommenders - a.recommenders || a.title.localeCompare(b.title));
+    const categoriesByKey = new Map();
 
     function appendChunk() {
       const slice = allList.slice(shownCount, shownCount + CHUNK);
@@ -275,14 +254,29 @@
 
     function render() {
       const q = (search ? search.value : '').trim().toLowerCase();
-      allList = [...D.books].sort((a, b) => b.recommenders - a.recommenders || a.title.localeCompare(b.title));
-      if (q) allList = allList.filter(b => (b.title + ' ' + (b.author || '')).toLowerCase().includes(q));
+      const activeCategory = category?.value;
+      allList = catalog.filter(book => (!activeCategory || categoriesByKey.get(book.key) === activeCategory) &&
+        (!q || (book.title + ' ' + (book.author || '')).toLowerCase().includes(q)));
+      if (bookStats) {
+        const count = allList.length.toLocaleString();
+        const total = allList.length === catalog.length ? '' : ` of ${catalog.length.toLocaleString()}`;
+        bookStats.textContent = `${count}${total} ${allList.length === 1 && !total ? 'book' : 'books'}`;
+      }
       grid.innerHTML = '';
       shownCount = 0; sentinel = null; io && io.disconnect();
       if (!allList.length) { grid.innerHTML = '<p class="empty">Nothing matches.</p>'; return; }
       appendChunk();
     }
     if (search) search.addEventListener('input', render);
+    if (category) {
+      category.addEventListener('change', render);
+      import('./data/book-categories.js').then(({ categoryForBook }) => {
+        for (const book of catalog) categoriesByKey.set(book.key, categoryForBook(book));
+        const categories = [...new Set(categoriesByKey.values())].sort((a, b) => a.localeCompare(b));
+        category.append(...categories.map(label => new Option(label, label)));
+        category.hidden = false;
+      }).catch(error => console.warn('Book categories unavailable', error));
+    }
     render();
 
     const h = location.hash.match(/^#book\/(.+)$/);

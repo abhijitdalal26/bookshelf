@@ -90,11 +90,12 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-bcb06a4c2b7a93b3",
     "title": "Blink the power of thinking without thinking",
-    "author": "",
-    "year": "",
+    "author": "Malcolm Gladwell",
+    "year": "2005",
     "cover": "",
     "d": "Malcolm Gladwell explores how quick, instinctive judgments work, when they are accurate and when they mislead us. He uses stories from psychology research, art, medicine and policing to illustrate the idea of thin-slicing.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://www.littlebrown.com/titles/malcolm-gladwell/blink/9780316010665/"
   },
   {
     "key": "abhijit-fb5abcf581c87a18",
@@ -331,7 +332,7 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-701ab6ca3d145ae4",
     "title": "Friends, Lovers, and the Big Terrible Thing",
-    "author": "",
+    "author": "Matthew Perry",
     "year": "2022",
     "cover": "https://covers.openlibrary.org/b/id/13133707-L.jpg?default=false",
     "d": "Matthew Perry's memoir covers his life as an actor best known for Friends, and his long struggle with addiction to alcohol and opioids. It is told frankly and with dark humor, moving between his fame, health crises and attempts at recovery.",
@@ -566,12 +567,12 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-0ac03172003c7b97",
     "title": "Shoe Dog",
-    "author": "",
-    "year": "2014",
+    "author": "Phil Knight",
+    "year": "2016",
     "cover": "https://covers.openlibrary.org/b/id/8858487-L.jpg?default=false",
     "d": "Phil Knight tells the story of founding Nike, from selling imported running shoes out of his car to building a global brand. It covers the cash crunches, disputes with suppliers and banks, and the small team around him, in a candid, story-driven style.",
     "category": "Biography",
-    "metadataUrl": "https://openlibrary.org/works/OL17825802W"
+    "metadataUrl": "https://www.simonandschuster.com/books/Shoe-Dog/Phil-Knight/9781501135927"
   },
   {
     "key": "abhijit-ad9533ff21592577",
@@ -682,16 +683,17 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-828629164879fe25",
     "title": "The Dawn of Everything A New History of Humanity",
-    "author": "",
-    "year": "",
+    "author": "David Graeber and David Wengrow",
+    "year": "2021",
     "cover": "",
     "d": "Graeber and Wengrow challenge the standard story that societies march from small egalitarian bands to hierarchical states. Using archaeology and anthropology, they argue early humans experimented with many political forms. It questions long-held assumptions about inequality and freedom.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://www.penguin.co.uk/books/314162/the-dawn-of-everything-by-wengrow-david-graeber-and-david/9780241402450"
   },
   {
     "key": "abhijit-9ea00239af75d025",
     "title": "The Fellowship of the Ring",
-    "author": "",
+    "author": "J. R. R. Tolkien",
     "year": "1954",
     "cover": "https://covers.openlibrary.org/b/id/14627060-L.jpg?default=false",
     "d": "The first part of The Lord of the Rings: Frodo inherits a dangerous ring and sets out with companions to destroy it. This volume covers the journey from the Shire to the breaking of the Fellowship. It sets up the world and tone of the whole trilogy.",
@@ -711,11 +713,12 @@ window.ABHIJIT_PICKS = [
   {
     "key": "abhijit-968822dae5338662",
     "title": "The History of the Ancient World From the Earliest Accounts to the Fall of Rome",
-    "author": "",
-    "year": "",
+    "author": "Susan Wise Bauer",
+    "year": "2007",
     "cover": "",
     "d": "Bauer offers a continuous narrative of the ancient world, covering Mesopotamia, Egypt, India, China, Greece and Rome up to the fall of Rome. She weaves the regions together chronologically. It is accessible and story-driven.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://wwnorton.com/books/9780393059748"
   },
   {
     "key": "thehitchhikersguidetothegalaxy",

@@ -38,7 +38,12 @@
   <div class="page-head">
     <h1>Most recommended books.</h1>
     <p class="sub">Search by title or author, or browse the books with the most recommendations.</p>
-    <p class="stats" id="book-stats"></p>
+    <div class="book-filters">
+      <select id="book-category" aria-label="Filter books by category" hidden>
+        <option value="">All categories</option>
+      </select>
+      <p class="stats" id="book-stats" role="status"></p>
+    </div>
   </div>
 
   <section class="block">
@@ -48,7 +53,7 @@
 
 <div id="bookview" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="bv-title" inert>
   <div class="inner">
-    <div class="bv-top"><button id="bv-close">Close details</button></div>
+    <div class="bv-top"><button id="bv-close">← Back to books</button></div>
     <div class="bv-grid">
       <div class="bv-cover" id="bv-cover"></div>
       <div class="bv-info">
@@ -76,12 +81,5 @@
 <script src="data/recs.js"></script>
 <script src="data/picks.js"></script>
 <script src="site.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const d = window.DATA || { books: [] };
-    const el = document.getElementById('book-stats');
-    if (el) el.textContent = `${d.books.length.toLocaleString()} books`;
-  });
-</script>
 </body>
 </html>

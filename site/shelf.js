@@ -353,27 +353,42 @@
   render();
   requestAnimationFrame(() => tape.classList.add("ready"));
 
-  import("./data/book-topics.js").then(({ bookTopics }) => {
-    categoryFor = book => book.category || bookTopics[book.key] || "";
+  const header = viewport.closest(".shelf-band").querySelector(".shelf-inner");
+  header.classList.add("shelf-heading");
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = "Find a title or author";
+  search.setAttribute("aria-label", "Find a title or author on this shelf");
+  const filter = document.createElement("select");
+  categoryStatus = document.createElement("span");
+  categoryStatus.className = "shelf-category";
+  const count = document.createElement("span");
+  count.setAttribute("role", "status");
+  header.append(search, count, categoryStatus);
+  function applyFilters() {
+    clearTimeout(snapTimer);
+    const query = search.value.trim().toLowerCase();
+    shown = allBooks.filter(book => (!filter.value || categoryFor(book) === filter.value) &&
+      (!query || [book.title, book.author].some(value => value?.toLowerCase().includes(query))));
+    currentBook = null;
+    categoryStatus.textContent = "";
+    liveEl.textContent = "";
+    count.textContent = shown.length + (shown.length === 1 ? " book" : " books");
+    if (!shown.length) emptyEl.textContent = "No books match these filters.";
+    for (const button of [prevBtn, nextBtn]) if (button) button.disabled = shown.length < 2;
+    render();
+  }
+  search.addEventListener("input", applyFilters);
+  import("./data/book-categories.js").then(({ categoryForBook }) => {
+    const categoriesByKey = new Map(allBooks.map(book => [book.key, categoryForBook(book)]));
+    categoryFor = book => categoriesByKey.get(book.key) || "";
     const categories = [...new Set(allBooks.map(categoryFor).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    const header = viewport.closest(".shelf-band").querySelector(".shelf-inner");
-    header.classList.add("shelf-heading");
-    categoryStatus = document.createElement("span");
-    categoryStatus.className = "shelf-category";
     categoryStatus.textContent = currentBook ? categoryFor(currentBook) : "";
-    header.appendChild(categoryStatus);
     if (!categories.length) return;
-
-    const filter = document.createElement("select");
     filter.setAttribute("aria-label", "Filter shelf by category");
     filter.appendChild(new Option("All categories", ""));
     for (const category of categories) filter.appendChild(new Option(category, category));
-    filter.addEventListener("change", () => {
-      clearTimeout(snapTimer);
-      shown = filter.value ? allBooks.filter(book => categoryFor(book) === filter.value) : allBooks;
-      currentBook = null;
-      render();
-    });
+    filter.addEventListener("change", applyFilters);
     header.appendChild(filter);
   }).catch(error => console.warn("Shelf categories unavailable", error));
 })();
