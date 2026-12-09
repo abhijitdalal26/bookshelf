@@ -634,7 +634,8 @@ window.ABHIJIT_PICKS = [
     "year": 1975,
     "cover": "https://covers.openlibrary.org/b/id/405392-M.jpg",
     "d": "The final volume covers Europe from 1789 to 1815, following the French Revolution, Napoleon's rise and the wars that reshaped the continent. It also describes cultural and intellectual life of the period. It closes Durant's series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://books.apple.com/us/book/the-age-of-napoleon/id441095673"
   },
   {
     "key": "abhijit-545d1c66c33694d6",

@@ -32,15 +32,16 @@ Open [the local site](http://127.0.0.1:8787/). On a reader’s shelf, drag, swip
 - [GitHub Pages workflow](.github/workflows/books-by-people-pages.yml) rebuilds the people index and publishes `site/` from `books-by-people`.
 - To refresh Abhijit’s Picks, run `node scripts/import-public-picks.js <personal-shelf-app-directory>`. The importer exports public book metadata for those picks.
 
-For a catalog enrichment pass, use Python 3.10+ and save the matches for review.
+Use Python 3.10+ to run a catalog enrichment pass. The audit covers the main catalog and Abhijit’s Picks. Auto mode batches Open Library searches and Apple Books ISBN lookups, reuses cached responses, and writes proposed changes and remaining gaps to a JSONL report.
 
 ```sh
-python scripts/enrich-catalog.py --source openlibrary --descriptions --limit 100 --results .tmp-metadata/openlibrary-review.jsonl
-python scripts/enrich-catalog.py --source google --descriptions --limit 100 --results .tmp-metadata/google-review.jsonl
-python scripts/enrich-catalog.py --source apple --apple-isbn --descriptions --limit 100 --results .tmp-metadata/apple-review.jsonl
+python scripts/enrich-catalog.py --audit
+python scripts/enrich-catalog.py --source auto --results .tmp-metadata/catalog-review.jsonl
+python scripts/enrich-catalog.py --source auto --offline --apply --results .tmp-metadata/catalog-applied.jsonl
+python scripts/enrich-catalog.py --audit
 ```
 
-Set `GOOGLE_BOOKS_API_KEY` in your environment before running the Google Books command. Lookups are cached locally. Review the title, author, edition, and description before publishing changes. Omit `--results` to apply matching metadata directly. Google Books and Apple Books description text appears only in the review output.
+Set `GOOGLE_BOOKS_API_KEY` to include Google Books in an online run. Use `--limit 100` for a pilot. Omit `--offline` to fetch live results and add `--apply` to update the catalog files. Auto mode matches the full title and author for search results, requires ISBN evidence for Google Books covers and edition years, and preserves existing metadata. It replaces a brief description only when Open Library supplies a substantially longer one. Google Books and Apple Books description candidates are included in the review report.
 
 The personal PDF shelf has its own setup instructions on the [`main` branch](https://github.com/abhijitdalal26/bookshelf/tree/main).
 
