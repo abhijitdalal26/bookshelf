@@ -364,7 +364,17 @@
   categoryStatus.className = "shelf-category";
   const count = document.createElement("span");
   count.setAttribute("role", "status");
-  header.append(search, count, categoryStatus);
+  search.className = "shelf-search";
+  const backLink = document.querySelector(".back-link");
+  if (backLink) {
+    const toolbar = document.createElement("div");
+    toolbar.className = "shelf-toolbar";
+    backLink.before(toolbar);
+    toolbar.append(backLink, search);
+  } else {
+    header.appendChild(search);
+  }
+  header.append(count, categoryStatus);
   function applyFilters() {
     clearTimeout(snapTimer);
     const query = search.value.trim().toLowerCase();

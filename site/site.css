@@ -216,7 +216,7 @@ section.block { padding: 34px 0 10px; }
 .bv-info h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
 .bv-info .ba { margin-top: 8px; font-size: 16px; color: var(--soft); }
 .bv-info .bn, .bv-recommendations .bn { margin-top: 10px; font-size: 13.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.bv-info .bd { margin-top: 16px; font-size: 14.5px; line-height: 1.65; color: var(--soft); max-width: 60ch; }
+.bv-info .bd { margin-top: 16px; font-size: 14.5px; line-height: 1.65; color: var(--soft); max-width: 60ch; white-space: pre-line; }
 .bv-recommendations { max-width: 70ch; padding-top: 26px; border-top: 1px solid var(--line); }
 .bv-recommendations h3 { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
 .rec-item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }

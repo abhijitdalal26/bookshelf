@@ -128,7 +128,9 @@
       document.getElementById('bv-author').textContent = b.author || '';
       document.getElementById('bv-year').textContent = b.year || pick?.year || '';
       const de = document.getElementById('bv-desc');
-      de.textContent = b.d || pick?.d || '';
+      const savedDescription = b.d || pick?.d || '';
+      const shortDescription = savedDescription.trim().split(/\s+/).length < 75;
+      de.textContent = savedDescription;
       de.hidden = !de.textContent;
       const metadata = document.getElementById('bv-metadata');
       const metadataLink = document.getElementById('bv-metadata-link');
@@ -173,7 +175,7 @@
       }
       if (grid) history.replaceState(null, '', '#book/' + encodeURIComponent(key));
       document.getElementById('bv-close').focus({ preventScroll: true });
-      if (!de.textContent || !(b.year || pick?.year) || !(b.cover || pick?.cover)) {
+      if (shortDescription || !(b.year || pick?.year) || !(b.cover || pick?.cover)) {
         metadataRequest = new AbortController();
         const { signal } = metadataRequest;
         if (!de.textContent) {
@@ -183,7 +185,9 @@
         import('./book-metadata.js').then(({ lookupBookMetadata }) => lookupBookMetadata(b, signal))
           .then(details => {
             if (signal.aborted) return;
-            de.textContent = b.d || pick?.d || details?.description || 'Description unavailable.';
+            const sourcedDescription = details?.description || '';
+            de.textContent = shortDescription && sourcedDescription.length > savedDescription.length
+              ? sourcedDescription : savedDescription || 'Description unavailable.';
             document.getElementById('bv-year').textContent = b.year || pick?.year || details?.year || '';
             if (!b.cover && !pick?.cover && details?.cover) cover.innerHTML = coverHTML({ ...b, cover: details.cover }, 'eager');
             if (!b.metadataUrl && details?.url) {

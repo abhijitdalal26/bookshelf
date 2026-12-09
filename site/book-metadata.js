@@ -40,13 +40,13 @@ export async function lookupBookMetadata(book, signal) {
 
   const match = matches[0];
   const url = library + match.key;
-  const work = book.d ? null : await getJSON(url + '.json', requestSignal);
+  const work = await getJSON(url + '.json', requestSignal).catch(() => null);
   const raw = typeof work?.description === 'string' ? work.description : work?.description?.value;
   const description = typeof raw === 'string'
     ? raw.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/<[^>]+>/g, '').trim()
     : '';
   const details = {
-    description: description.length > 700 ? description.slice(0, 700).replace(/\s+\S*$/, '') + '…' : description,
+    description,
     year: match.first_publish_year || '',
     cover: Number.isInteger(match.cover_i) && match.cover_i > 0
       ? `https://covers.openlibrary.org/b/id/${match.cover_i}-L.jpg?default=false` : '',

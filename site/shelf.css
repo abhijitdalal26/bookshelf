@@ -139,9 +139,16 @@
   #viewport { --H: clamp(140px, min(64vw, 42svh), 320px); }
 }
 
-.shelf-heading input { min-width: 0; flex: 1 1 180px; max-width: 28rem; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--panel); color: var(--ink); }
+.shelf-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 12px; }
+.shelf-toolbar .back-link { flex: none; margin: 0; padding-block: 12px; }
+.shelf-search { min-width: 0; width: min(100%, 18rem); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--panel); color: var(--ink); }
 .shelf-heading [role="status"] { font-size: 13px; }
 @media (max-width: 767px) {
-  .shelf-heading input, .shelf-heading select { min-height: 44px; font-size: 16px; }
+  .shelf-search, .shelf-heading select { min-height: 44px; font-size: 16px; }
   .shelf-heading select { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .shelf-toolbar { flex-wrap: wrap; gap: 0; }
+  .shelf-toolbar .shelf-search { width: 100%; }
 }
