@@ -6,7 +6,8 @@ window.ABHIJIT_PICKS = [
     "year": 2001,
     "cover": "https://covers.openlibrary.org/b/id/9453897-M.jpg",
     "d": "A practical program by Abby Marks Beale to raise reading speed and comprehension over ten days. It uses exercises and techniques such as previewing, pacing and reducing subvocalization.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL6225158W"
   },
   {
     "key": "abhijit-7d5c9a7fdc669f2e",
@@ -24,7 +25,8 @@ window.ABHIJIT_PICKS = [
     "year": 2009,
     "cover": "https://covers.openlibrary.org/b/id/1327684-M.jpg",
     "d": "Heckel gives a scholarly, concise account of Alexander's life and conquests, weighing the surviving ancient sources. It examines his military campaigns and how his reputation was constructed. It aims to be a critical overview rather than a romantic biography.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL16931696W"
   },
   {
     "key": "abhijit-e5e1379348a325f2",
@@ -40,9 +42,10 @@ window.ABHIJIT_PICKS = [
     "title": "BART: Denoising Sequence-to-Sequence Pre-training",
     "author": "Mike Lewis et al.",
     "year": 2019,
-    "cover": "",
+    "cover": "https://covers.openlibrary.org/b/id/13072047-L.jpg?default=false",
     "d": "BART pairs a bidirectional encoder with a left-to-right decoder and pre-trains it by corrupting text (shuffling sentences, masking spans) and learning to reconstruct the original. The paper compares several noising schemes and finds that sentence shuffling combined with text infilling works best. The resulting model matches strong encoder-only models on comprehension tasks and sets state of the art on summarization and dialogue-style generation.",
-    "category": "Papers"
+    "category": "Papers",
+    "metadataUrl": "https://openlibrary.org/works/OL20044190W"
   },
   {
     "key": "abhijit-63096ac4bfc3d803",
@@ -51,7 +54,8 @@ window.ABHIJIT_PICKS = [
     "year": 1949,
     "cover": "",
     "d": "Germany's constitution, called the Basic Law. It opens with fundamental rights, then sets out the federal structure, the Bundestag, Bundesrat, President, Chancellor, and the Federal Constitutional Court.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL10780951W"
   },
   {
     "key": "beherenow",
@@ -60,7 +64,8 @@ window.ABHIJIT_PICKS = [
     "year": 1971,
     "cover": "https://covers.openlibrary.org/b/id/12441918-M.jpg",
     "d": "Ram Dass (formerly Richard Alpert, a Harvard psychologist) describes his spiritual awakening, with a first part about his journey and a large illustrated section and practical guide to yoga, meditation and living in the present. It is an unconventional, visual book associated with the 1970s counterculture.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL4094158W"
   },
   {
     "key": "becoming",
@@ -69,16 +74,18 @@ window.ABHIJIT_PICKS = [
     "year": 2018,
     "cover": "https://covers.openlibrary.org/b/id/8824664-M.jpg",
     "d": "Michelle Obama's memoir moves from her childhood on the South Side of Chicago through law school, her career, marriage to Barack Obama and years as First Lady. It is told in a warm, reflective first-person voice, with attention to family, identity and balancing ambition with motherhood.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL17930367W"
   },
   {
     "key": "abhijit-baa8659e0c221e4a",
     "title": "Bhagavad Gita",
     "author": "",
-    "year": "",
+    "year": "1944",
     "cover": "https://covers.openlibrary.org/b/id/11157767-M.jpg",
     "d": "The Bhagavad Gita, a Hindu scripture that is a dialogue between the warrior Arjuna and Krishna on the eve of battle. This edition is in Hindi, and the text covers duty, action, devotion and the nature of the self.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL264706W"
   },
   {
     "key": "abhijit-bcb06a4c2b7a93b3",
@@ -96,7 +103,8 @@ window.ABHIJIT_PICKS = [
     "year": 1966,
     "cover": "https://covers.openlibrary.org/b/id/7376530-M.jpg",
     "d": "A programmed-instruction book that teaches chess through a series of checkmate puzzles. Readers study a position, choose the move, and check the answer. It focuses on tactics, mostly mating patterns, rather than openings or strategy.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL6572297W"
   },
   {
     "key": "bornacrime",
@@ -105,7 +113,8 @@ window.ABHIJIT_PICKS = [
     "year": 2016,
     "cover": "https://covers.openlibrary.org/b/id/8294078-M.jpg",
     "d": "Trevor Noah recounts growing up mixed-race in apartheid and post-apartheid South Africa, when his birth was literally illegal. Told through funny and often painful stories, it centers on his resourceful mother and the way language and humor helped him navigate his surroundings.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL17824318W"
   },
   {
     "key": "abhijit-cf148676dba7cbf0",
@@ -114,7 +123,8 @@ window.ABHIJIT_PICKS = [
     "year": 1944,
     "cover": "https://covers.openlibrary.org/b/id/1365503-M.jpg",
     "d": "Volume three covers Rome from its origins to the early fourth century, including the Republic, the empire and the rise of Christianity. It combines political narrative with religion, law and culture. Part of Durant's series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL43125894W"
   },
   {
     "key": "canthurtme",
@@ -123,7 +133,8 @@ window.ABHIJIT_PICKS = [
     "year": 2018,
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/67/32/aa/6732aaaa-32c8-f113-9e94-7a987d8191ce/9781544512266.jpg/1000x1000bb.jpg",
     "d": "David Goggins, a former Navy SEAL and ultramarathon runner, recounts a childhood marked by abuse and poverty and his path to extreme physical and mental toughness. Each chapter ends with a challenge, and the tone is intense and blunt.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL18108064W"
   },
   {
     "key": "abhijit-ea2b5c133f56062c",
@@ -132,7 +143,8 @@ window.ABHIJIT_PICKS = [
     "year": 2022,
     "cover": "https://covers.openlibrary.org/b/id/12968901-M.jpg",
     "d": "Miller traces the history of semiconductors and why they are central to modern economies and geopolitics. He covers the companies, governments and rivalries, particularly the US, Taiwan and China. It reads as a business and strategy narrative.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL27846746W"
   },
   {
     "key": "abhijit-dd700ddd91c5f8bf",
@@ -141,7 +153,8 @@ window.ABHIJIT_PICKS = [
     "year": 1623,
     "cover": "https://covers.openlibrary.org/b/id/2383682-M.jpg",
     "d": "A single-volume collection of William Shakespeare's plays and poems, including comedies, histories, tragedies and sonnets. It is reference-style material rather than a single narrative. Text is in Early Modern English.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL14915631W"
   },
   {
     "key": "confessionsofanadvertisingman",
@@ -150,7 +163,8 @@ window.ABHIJIT_PICKS = [
     "year": 1963,
     "cover": "https://covers.openlibrary.org/b/id/6987979-M.jpg",
     "d": "David Ogilvy, founder of the agency Ogilvy & Mather, looks back on his career and shares lessons on running an agency, winning clients and writing ads that sell. It is a short, opinionated, readable account full of practical advice and anecdotes.",
-    "category": "Business"
+    "category": "Business",
+    "metadataUrl": "https://openlibrary.org/works/OL3346507W"
   },
   {
     "key": "abhijit-d86a48da3eee54d5",
@@ -159,7 +173,8 @@ window.ABHIJIT_PICKS = [
     "year": 1982,
     "cover": "",
     "d": "The text of China's constitution, covering its preamble, general principles, citizens' rights and duties, the structure of state organs and national symbols. Useful as a primary source for how the state is organized.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL36034277W"
   },
   {
     "key": "abhijit-2680dd560eee56c5",
@@ -177,7 +192,8 @@ window.ABHIJIT_PICKS = [
     "year": 1950,
     "cover": "https://covers.openlibrary.org/b/id/4053200-M.jpg",
     "d": "The text of India's constitution, one of the longest in the world. It covers the preamble, fundamental rights, directive principles, the Union and states, Parliament, the judiciary, emergency provisions and amendment procedure, plus schedules.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL4259307W"
   },
   {
     "key": "abhijit-2868389764b49bf1",
@@ -186,7 +202,8 @@ window.ABHIJIT_PICKS = [
     "year": 1947,
     "cover": "",
     "d": "The post-war constitution of Japan. It defines the Emperor as a symbol of the state, renounces war in Article 9, lists the rights and duties of the people, and sets out the Diet, Cabinet, judiciary and local government. It is relatively short.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL36021384W"
   },
   {
     "key": "abhijit-4f6c8a18dfb7697e",
@@ -231,7 +248,8 @@ window.ABHIJIT_PICKS = [
     "year": 1866,
     "cover": "https://covers.openlibrary.org/b/id/15183762-M.jpg",
     "d": "A poor former student in St Petersburg commits a crime he thinks he can justify, then is consumed by guilt and fear while an investigator closes in. It is a psychological study of conscience, poverty and moral reasoning. Much of the drama is internal.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL45018229W"
   },
   {
     "key": "abhijit-40b6efdc0efb5375",
@@ -249,7 +267,8 @@ window.ABHIJIT_PICKS = [
     "year": 2016,
     "cover": "https://covers.openlibrary.org/b/id/7988607-M.jpg",
     "d": "Cal Newport argues that the ability to focus without distraction on demanding work is becoming rare and valuable. The book first makes the case, then gives rules for building deep work habits, limiting shallow tasks and reducing distraction.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL17713267W"
   },
   {
     "key": "abhijit-50ffe39db3d61a18",
@@ -267,7 +286,8 @@ window.ABHIJIT_PICKS = [
     "year": 2001,
     "cover": "https://covers.openlibrary.org/b/id/847534-M.jpg",
     "d": "Brian Tracy offers 21 short, practical methods for beating procrastination and managing time. The central idea is to do your hardest, most important task first, with tips on planning, priorities and focus.",
-    "category": "Self Help"
+    "category": "Self Help",
+    "metadataUrl": "https://openlibrary.org/works/OL2392324W"
   },
   {
     "key": "abhijit-ded7b578a9aba223",
@@ -276,7 +296,8 @@ window.ABHIJIT_PICKS = [
     "year": 2015,
     "cover": "https://covers.openlibrary.org/b/id/8463846-M.jpg",
     "d": "An authorized biography of Elon Musk by a tech journalist, following his childhood in South Africa, early internet ventures, and the founding of SpaceX and Tesla. It draws on interviews with Musk, family and colleagues, and covers both the ambition and the demanding way he runs companies.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL17184556W"
   },
   {
     "key": "abhijit-4cbf4fad173f4383",
@@ -285,7 +306,8 @@ window.ABHIJIT_PICKS = [
     "year": 2019,
     "cover": "https://covers.openlibrary.org/b/id/8454904-M.jpg",
     "d": "A self-study grammar reference and practice book for intermediate learners of English. Each unit explains a point on one page, such as tenses, modals, articles or prepositions, with exercises on the facing page and an answer key at the back.",
-    "category": "Reference"
+    "category": "Reference",
+    "metadataUrl": "https://openlibrary.org/works/OL1645783W"
   },
   {
     "key": "abhijit-466f8b8e1b8f4b4d",
@@ -294,7 +316,8 @@ window.ABHIJIT_PICKS = [
     "year": 1857,
     "cover": "https://covers.openlibrary.org/b/id/4511443-M.jpg",
     "d": "A collection of Victorian-era essays by Peter Bayne that profile literary and public figures and discuss their work and character. It is a period piece written in a formal nineteenth-century style, mixing biography with literary criticism.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL2590417W"
   },
   {
     "key": "abhijit-13b6638b8097e88f",
@@ -309,10 +332,11 @@ window.ABHIJIT_PICKS = [
     "key": "abhijit-701ab6ca3d145ae4",
     "title": "Friends, Lovers, and the Big Terrible Thing",
     "author": "",
-    "year": "",
-    "cover": "",
+    "year": "2022",
+    "cover": "https://covers.openlibrary.org/b/id/13133707-L.jpg?default=false",
     "d": "Matthew Perry's memoir covers his life as an actor best known for Friends, and his long struggle with addiction to alcohol and opioids. It is told frankly and with dark humor, moving between his fame, health crises and attempts at recovery.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL26911224W"
   },
   {
     "key": "abhijit-7e1b9c2682f944d2",
@@ -357,7 +381,8 @@ window.ABHIJIT_PICKS = [
     "year": 2020,
     "cover": "https://covers.openlibrary.org/b/id/10512439-M.jpg",
     "d": "Matthew McConaughey's memoir is built from decades of his personal journals, mixing stories, poems, lists and lessons from his Texas upbringing to his acting career. It reads as part memoir and part philosophy, in a loose, conversational voice.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL21911019W"
   },
   {
     "key": "gunsgermsandsteel",
@@ -366,7 +391,8 @@ window.ABHIJIT_PICKS = [
     "year": 1997,
     "cover": "https://covers.openlibrary.org/b/id/7884018-M.jpg",
     "d": "Diamond asks why some societies came to dominate others, and argues geography and environment, not innate differences, explain it. He traces the roles of domesticated plants and animals, disease, writing and technology. It is broad, big-picture history.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL276558W"
   },
   {
     "key": "abhijit-f5efc72f99d9519a",
@@ -420,7 +446,8 @@ window.ABHIJIT_PICKS = [
     "year": 1982,
     "cover": "https://covers.openlibrary.org/b/id/8569244-M.jpg",
     "d": "Volume three sends the characters into a galaxy-wide problem involving cricket, an old conflict and the fate of the universe. It mixes slapstick with satire about war and bureaucracy. It continues directly from the previous books.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL2163623W"
   },
   {
     "key": "abhijit-af9ce015011201fc",
@@ -438,7 +465,8 @@ window.ABHIJIT_PICKS = [
     "year": 2024,
     "cover": "https://covers.openlibrary.org/b/id/14625512-M.jpg",
     "d": "Noah Kagan, an early Facebook and Mint employee turned entrepreneur, gives a practical guide to starting a business quickly. It is built around taking action, testing ideas with real customers, and getting past fear, with exercises and examples throughout.",
-    "category": "Business"
+    "category": "Business",
+    "metadataUrl": "https://openlibrary.org/works/OL46022088W"
   },
   {
     "key": "abhijit-48ea5a248f3f7a70",
@@ -456,7 +484,8 @@ window.ABHIJIT_PICKS = [
     "year": 1991,
     "cover": "https://covers.openlibrary.org/b/id/11465755-M.jpg",
     "d": "The fifth and final Hitchhiker's novel brings the regular characters back together in a darker, more chaotic story. It still carries the series' dry humour and satire of corporate and media culture. Read after the earlier four.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL2163638W"
   },
   {
     "key": "ourorientalheritage",
@@ -492,7 +521,8 @@ window.ABHIJIT_PICKS = [
     "year": 1813,
     "cover": "https://covers.openlibrary.org/b/id/14348537-M.jpg",
     "d": "Elizabeth Bennet, one of five sisters, navigates family pressure, marriage expectations and a proud, reserved gentleman named Darcy in Regency England. Wit, social comedy and sharp observation drive the story. Misjudgments on both sides are the central tension.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL66554W"
   },
   {
     "key": "prisonersofgeography",
@@ -501,7 +531,8 @@ window.ABHIJIT_PICKS = [
     "year": 2015,
     "cover": "https://covers.openlibrary.org/b/id/8900233-M.jpg",
     "d": "Marshall looks at regions including Russia, China, the US and Europe and shows how mountains, rivers and coastlines shape politics and strategy. Each chapter is short and aimed at a general reader. It is a simple way into geopolitics.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL20010115W"
   },
   {
     "key": "abhijit-5693dd32a21fc1ee",
@@ -510,16 +541,18 @@ window.ABHIJIT_PICKS = [
     "year": 1967,
     "cover": "https://covers.openlibrary.org/b/id/406976-M.jpg",
     "d": "Volume ten covers 1756-1789 in Europe, highlighting thinkers like Rousseau, Kant and the late Enlightenment, plus politics and the road to revolution. It discusses culture, art and ideas alongside events. Part of Durant's long series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL46762373W"
   },
   {
     "key": "sapiensabriefhistoryofhumankind",
     "title": "Sapiens a Brief History of Humankind",
     "author": "Yuval Noah Harari",
-    "year": "",
+    "year": "2011",
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/5a/22/24/5a222403-868b-cde2-8708-e06b57d76c28/9780063510524.jpg/1000x1000bb.jpg",
     "d": "Harari tells the story of humankind from early humans through the agricultural, scientific and industrial revolutions. He argues shared myths and fictions let large groups cooperate. It is a readable, opinionated overview.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL17075811W"
   },
   {
     "key": "abhijit-d5e888fb36ba71a4",
@@ -534,10 +567,11 @@ window.ABHIJIT_PICKS = [
     "key": "abhijit-0ac03172003c7b97",
     "title": "Shoe Dog",
     "author": "",
-    "year": "",
-    "cover": "",
+    "year": "2014",
+    "cover": "https://covers.openlibrary.org/b/id/8858487-L.jpg?default=false",
     "d": "Phil Knight tells the story of founding Nike, from selling imported running shoes out of his car to building a global brand. It covers the cash crunches, disputes with suppliers and banks, and the small team around him, in a candid, story-driven style.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL17825802W"
   },
   {
     "key": "abhijit-ad9533ff21592577",
@@ -555,7 +589,8 @@ window.ABHIJIT_PICKS = [
     "year": 1984,
     "cover": "https://covers.openlibrary.org/b/id/11465415-M.jpg",
     "d": "In the fourth book, Arthur finds his way back to a very changed Earth and gets entangled in a quieter, more personal story. The tone is gentler and more romantic than earlier volumes, though still funny. Series knowledge helps.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL2163719W"
   },
   {
     "key": "abhijit-a031543a169ba54b",
@@ -564,7 +599,8 @@ window.ABHIJIT_PICKS = [
     "year": 1987,
     "cover": "https://covers.openlibrary.org/b/id/419768-M.jpg",
     "d": "Hobsbawm surveys the 'long nineteenth century' from about 1875 to 1914, when industrial capitalism, imperial expansion and mass politics reshaped the world. He covers economics, empire, social change, the arts and the road to war. It is analytical rather than a simple chronicle.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL495653W"
   },
   {
     "key": "theageoffaith",
@@ -600,7 +636,8 @@ window.ABHIJIT_PICKS = [
     "year": 1961,
     "cover": "https://covers.openlibrary.org/b/id/6751575-M.jpg",
     "d": "Volume seven covers about 1558-1648, spanning Elizabethan England, the early scientific revolution and Europe's religious wars. It touches on figures like Shakespeare, Bacon and Galileo. Part of Durant's series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL35579477W"
   },
   {
     "key": "abhijit-fd492834cd0cd64e",
@@ -609,7 +646,8 @@ window.ABHIJIT_PICKS = [
     "year": 1965,
     "cover": "https://covers.openlibrary.org/b/id/809479-M.jpg",
     "d": "Volume nine covers 1715-1756, focusing on the Enlightenment's early phase, with Voltaire as a central figure. It covers politics, thought and culture across Europe. Part of Durant's series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL44185989W"
   },
   {
     "key": "abhijit-7f140950d6bc1833",
@@ -618,7 +656,8 @@ window.ABHIJIT_PICKS = [
     "year": 2023,
     "cover": "https://covers.openlibrary.org/b/id/13773400-M.jpg",
     "d": "A beginner-oriented guide to getting better results from ChatGPT by writing clearer prompts. It walks through prompting techniques and example prompts for common tasks. It reflects the early ChatGPT era, so details may be dated.",
-    "category": "Papers"
+    "category": "Papers",
+    "metadataUrl": "https://openlibrary.org/works/OL34947990W"
   },
   {
     "key": "abhijit-2a3dfe48a2c1c4f8",
@@ -627,7 +666,8 @@ window.ABHIJIT_PICKS = [
     "year": 1965,
     "cover": "https://covers.openlibrary.org/b/id/14875135-M.jpg",
     "d": "The life of Malcolm X as told to writer Alex Haley, from his difficult childhood and years of crime to his time in prison, his involvement with the Nation of Islam, and his later break and pilgrimage. It is a first-person account of personal transformation and the politics of race in America.",
-    "category": "Biography"
+    "category": "Biography",
+    "metadataUrl": "https://openlibrary.org/works/OL36522668W"
   },
   {
     "key": "abhijit-b0d5d8c97ab67c80",
@@ -651,19 +691,21 @@ window.ABHIJIT_PICKS = [
     "key": "abhijit-9ea00239af75d025",
     "title": "The Fellowship of the Ring",
     "author": "",
-    "year": "",
-    "cover": "",
+    "year": "1954",
+    "cover": "https://covers.openlibrary.org/b/id/14627060-L.jpg?default=false",
     "d": "The first part of The Lord of the Rings: Frodo inherits a dangerous ring and sets out with companions to destroy it. This volume covers the journey from the Shire to the breaking of the Fellowship. It sets up the world and tone of the whole trilogy.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL27513W"
   },
   {
     "key": "abhijit-188d5d8417e8febf",
     "title": "The Great Leveler",
     "author": "Walter Scheidel",
     "year": 2017,
-    "cover": "",
+    "cover": "https://covers.openlibrary.org/b/id/13140454-L.jpg?default=false",
     "d": "Scheidel argues that across history, large reductions in inequality have usually followed violent shocks: mass-mobilisation war, revolution, state collapse and plague. He reviews evidence from the Stone Age to the present. The tone is data-driven and sobering.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL20050476W"
   },
   {
     "key": "abhijit-968822dae5338662",
@@ -681,7 +723,8 @@ window.ABHIJIT_PICKS = [
     "year": 1979,
     "cover": "https://covers.openlibrary.org/b/id/12986869-M.jpg",
     "d": "Earth is demolished to make way for a hyperspace bypass, and Arthur Dent escapes with his alien friend Ford Prefect, a researcher for the guidebook of the title. What follows is a rambling, absurd trip through space told with dry British humour. Comedy matters more than plot.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL2163649W"
   },
   {
     "key": "thehobbit",
@@ -690,7 +733,8 @@ window.ABHIJIT_PICKS = [
     "year": 1937,
     "cover": "https://covers.openlibrary.org/b/id/14627509-M.jpg",
     "d": "Bilbo Baggins, a comfortable hobbit, is pulled into an adventure with a company of dwarves to reclaim treasure from a dragon. It is lighter and more childlike in tone than The Lord of the Rings, with riddles, trolls and a memorable cast. It also introduces the world of Middle-earth.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL27482W"
   },
   {
     "key": "thelifeofgreece",
@@ -699,7 +743,8 @@ window.ABHIJIT_PICKS = [
     "year": 1939,
     "cover": "https://covers.openlibrary.org/b/id/463315-M.jpg",
     "d": "Volume two tells the story of Greek civilisation from its early beginnings through the classical era to the Roman conquest. It looks at politics, philosophy, art, literature and daily life. It is part of Durant's multi-volume series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL43262667W"
   },
   {
     "key": "thelordoftherings",
@@ -708,7 +753,8 @@ window.ABHIJIT_PICKS = [
     "year": 1954,
     "cover": "https://covers.openlibrary.org/b/id/14625765-M.jpg",
     "d": "The complete Lord of the Rings in one volume: a hobbit's quest to destroy a ring of power, and the wider war against the dark lord who made it. It covers all three parts of the story, with deep history, languages and landscapes. The pace is slower and more descriptive than modern fantasy.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL27448W"
   },
   {
     "key": "thenewsilkroads",
@@ -717,7 +763,8 @@ window.ABHIJIT_PICKS = [
     "year": 2018,
     "cover": "https://covers.openlibrary.org/b/id/8807384-M.jpg",
     "d": "Frankopan examines how the rise of Asia, new infrastructure and shifting alliances are reshaping the global order. It is a present-day sequel to his history of the Silk Roads. He focuses on trade, power and geopolitics.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL20161642W"
   },
   {
     "key": "abhijit-b79ef0387715190d",
@@ -726,7 +773,8 @@ window.ABHIJIT_PICKS = [
     "year": 2006,
     "cover": "https://covers.openlibrary.org/b/id/471073-M.jpg",
     "d": "Marks explains how the modern world emerged, rejecting the idea that Europe was inevitably destined to lead. He argues contingent factors, the environment and global connections mattered. It is a short, thematic survey.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL8442698W"
   },
   {
     "key": "abhijit-17417c3979be1bf0",
@@ -735,16 +783,18 @@ window.ABHIJIT_PICKS = [
     "year": 1957,
     "cover": "https://covers.openlibrary.org/b/id/6556754-M.jpg",
     "d": "Volume six covers the religious upheavals in Europe from Wyclif to Calvin and beyond, and the wider events of 1300-1564 outside Italy. It follows the religious, political and cultural currents of the era. Part of the series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL2282735W"
   },
   {
     "key": "abhijit-f3ed156583390fd4",
     "title": "The Renaissance",
     "author": "Will Durant",
     "year": 1953,
-    "cover": "",
+    "cover": "https://covers.openlibrary.org/b/id/15355713-L.jpg?default=false",
     "d": "Volume five covers Italian civilisation from about 1304 to 1576, discussing artists, writers, rulers and popes. It combines political narrative with art, literature and ideas. It is part of Durant's series.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL46763005W"
   },
   {
     "key": "therestaurantattheendoftheuniverse",
@@ -753,7 +803,8 @@ window.ABHIJIT_PICKS = [
     "year": 1980,
     "cover": "https://covers.openlibrary.org/b/id/12714921-M.jpg",
     "d": "The second Hitchhiker's book continues the crew's wandering through time and space, including a visit to a famously odd dining spot. It keeps the first book's jokes, digressions and satire while the cast pursues no clear goal. Best read right after volume one.",
-    "category": "Fiction"
+    "category": "Fiction",
+    "metadataUrl": "https://openlibrary.org/works/OL2163655W"
   },
   {
     "key": "theriseandfallofthegreatpowers",
@@ -762,7 +813,8 @@ window.ABHIJIT_PICKS = [
     "year": 1989,
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication/81/f4/43/mzi.xqkjnins.jpg/1000x1000bb.jpg",
     "d": "Kennedy examines how great powers have risen and declined since 1500, arguing that economic strength underpins military power. Overextension is a recurring problem. It surveys Spain, France, Britain, Russia, the US and others.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL31766945W"
   },
   {
     "key": "abhijit-fb4bb0376dbd8473",
@@ -771,7 +823,8 @@ window.ABHIJIT_PICKS = [
     "year": 2015,
     "cover": "https://covers.openlibrary.org/b/id/8963642-M.jpg",
     "d": "Frankopan retells world history with Central Asia and the trade routes at the centre instead of Europe. He follows empires, religions, commerce and conflict across the connecting routes from antiquity to the present. It shifts the usual perspective.",
-    "category": "History"
+    "category": "History",
+    "metadataUrl": "https://openlibrary.org/works/OL19666939W"
   },
   {
     "key": "thewealthofnations",
@@ -780,7 +833,8 @@ window.ABHIJIT_PICKS = [
     "year": 1776,
     "cover": "https://covers.openlibrary.org/b/id/12816911-M.jpg",
     "d": "Adam Smith's 1776 foundational work of economics examines how nations create wealth, covering division of labor, markets, prices, trade, taxation and the role of government. It is a long, dense eighteenth-century treatise rather than a modern business book.",
-    "category": "Business"
+    "category": "Business",
+    "metadataUrl": "https://openlibrary.org/works/OL76827W"
   },
   {
     "key": "abhijit-54af1c5a596d6481",

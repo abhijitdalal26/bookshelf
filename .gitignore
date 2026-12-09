@@ -19,3 +19,6 @@ data/r2-manifest.json
 shelf.config.json
 books/
 /bookshelf.mp4
+
+# metadata fill scratch
+.tmp-metadata/
