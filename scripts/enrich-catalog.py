@@ -4,14 +4,18 @@ Run with Python 3.10+. Set GOOGLE_BOOKS_API_KEY to enable Google Books.
 Results are cached locally so interrupted runs can resume.
 """
 import argparse
+import csv
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
+from io import TextIOWrapper
 import re
+import tarfile
 import tempfile
 import threading
 import time
@@ -396,9 +400,169 @@ def open_library_batches(queue, source, index):
         index[title].extend(items)
 
 
+def open_library_dump(works_path, authors_path, queue):
+    """Index only catalog title candidates from the monthly Open Library exports."""
+    index = defaultdict(list)
+    if not works_path:
+        return index, {}
+
+    books = [rows[0][1] for rows in queue]
+    titles = set()
+    work_ids = set()
+    for book in books:
+        title = book['title']
+        for candidate in (title, re.split(r':| [–—] ', title, maxsplit=1)[0]):
+            for ensure_ascii in (True, False):
+                raw = json.dumps(candidate, ensure_ascii=ensure_ascii)[1:-1]
+                titles.add(re.sub(rb'[^a-z0-9\x80-\xff]', b'', raw.lower().encode()))
+        link = OL_WORK_URL.fullmatch(book.get('metadataUrl') or '')
+        if link:
+            work_ids.add(link[1].encode())
+
+    title_field = re.compile(rb'"title":\s*"((?:[^"\\]|\\.)*)"')
+    punctuation = bytes(c for c in range(128) if not chr(c).isalnum())
+    author_ids = set()
+    print('Scanning Open Library works dump', flush=True)
+    with gzip.open(works_path, 'rb') as dump:
+        for line in dump:
+            _, key, _, _, raw = line.split(b'\t', 4)
+            if key not in work_ids:
+                title = title_field.search(raw)
+                if not title or title[1].lower().translate(None, punctuation) not in titles:
+                    continue
+            work = json.loads(raw)
+            if not work.get('title'):
+                continue
+            base = work['title']
+            subtitle = work.get('subtitle') or ''
+            index[tuple(tokens(base + ' ' + subtitle))].append(work)
+            if key in work_ids and subtitle:
+                index[tuple(tokens(base))].append(work)
+            author_ids.update(author['author']['key'].encode()
+                              for author in work.get('authors', [])
+                              if (author.get('author') or {}).get('key'))
+
+    authors = {}
+    print(f'Scanning Open Library authors dump for {len(author_ids)} author IDs', flush=True)
+    with gzip.open(authors_path, 'rb') as dump:
+        for line in dump:
+            _, key, _, _, raw = line.split(b'\t', 4)
+            if key in author_ids:
+                author = json.loads(raw)
+                authors[key.decode()] = [name for name in
+                                         [author.get('name'), *(author.get('alternate_names') or [])]
+                                         if isinstance(name, str) and name.strip()]
+    return index, authors
+
+
+def match_dump(book, index, authors):
+    link = OL_WORK_URL.fullmatch(book.get('metadataUrl') or '')
+    matches = {}
+    for work in index.get(tuple(tokens(book['title'])), ()):
+        key = work.get('key', '')
+        if not re.fullmatch(r'/works/OL[0-9]+W', key):
+            continue
+        if link and link[1] != key:
+            continue
+        names = [authors.get(author['author']['key'], []) for author in work.get('authors', [])
+                 if (author.get('author') or {}).get('key')]
+        if book.get('author') and not any(author_matches(book['author'], variants) for variants in names):
+            continue
+        if not book.get('author') and (not link or len(names) != 1 or not names[0]):
+            continue
+        fields = {'metadataUrl': 'https://openlibrary.org' + key,
+                  'year': year(work.get('first_publish_date')),
+                  'd': description(work.get('description'))}
+        cover = next((item for item in work.get('covers', [])
+                      if isinstance(item, int) and item > 0), None)
+        if cover:
+            fields['cover'] = f'https://covers.openlibrary.org/b/id/{cover}-L.jpg?default=false'
+        if not book.get('author'):
+            fields['author'] = names[0][0]
+        matches[key] = fields
+    return next(iter(matches.values())) if len(matches) == 1 else {}
+
+
+def open_library_editions(queue, source):
+    index = {isbn: record for data in cached_responses(source.name) for isbn, record in data.items()}
+    keys = sorted({'ISBN:' + isbn for rows in queue for _, book in rows[:1]
+                   if (isbn := cover_isbn(book)) and needs_metadata(book)
+                   and 'ISBN:' + isbn not in index})
+    batches = [keys[start:start + 40] for start in range(0, len(keys), 40)]
+    if batches and not source.offline:
+        print(f'Open Library: {len(batches)} ISBN edition batches', flush=True)
+
+    def lookup(batch):
+        return source.get('https://openlibrary.org/api/books', {
+            'bibkeys': ','.join(batch), 'jscmd': 'details', 'format': 'json',
+        }) or {}
+
+    if not source.offline:
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            for response in pool.map(lookup, batches):
+                index.update(response)
+    return index
+
+
+def match_edition(book, index):
+    isbn = cover_isbn(book)
+    edition = index.get('ISBN:' + isbn, {}).get('details', {}) if isbn else {}
+    key = edition.get('key', '')
+    if not re.fullmatch(r'/books/OL[0-9]+M', key):
+        return {}
+    title, subtitle = edition.get('title') or '', edition.get('subtitle') or ''
+    if not exact_title(book['title'], title + ' ' + subtitle):
+        return {}
+    names = [author['name'] for author in edition.get('authors', []) if author.get('name')]
+    if names and book.get('author') and not author_matches(book['author'], names):
+        return {}
+    return {'d': description(edition.get('description')),
+            'metadataUrl': 'https://openlibrary.org' + key}
+
+
+def cmu_summaries(path):
+    summaries = defaultdict(list)
+    if not path:
+        return summaries
+    with tarfile.open(path, 'r:gz') as archive:
+        with TextIOWrapper(archive.extractfile('booksummaries/booksummaries.txt'),
+                           encoding='utf-8') as content:
+            for row in csv.reader(content, delimiter='\t', quoting=csv.QUOTE_NONE):
+                if len(row) != 7:
+                    continue
+                page_id, _, title, author, published, _, plot = row
+                if re.fullmatch(r'[1-9][0-9]*', page_id) and author:
+                    summaries[tuple(tokens(title))].append((author, published, page_id, plot))
+    return summaries
+
+
+def match_cmu(book, index):
+    if not book.get('author'):
+        return {}
+    matches = [row for row in index.get(tuple(tokens(book['title'])), ())
+               if author_matches(book['author'], [row[0]])]
+    if len(matches) != 1:
+        return {}
+    _, published, page_id, plot = matches[0]
+    text = description(plot)
+    # Keep the opening setup and stop at a sentence boundary when possible.
+    if len(text.split()) > 100:
+        opening = ' '.join(text.split()[:100])
+        ends = list(re.finditer(r'[.!?](?= [A-Z“"])', opening))
+        text = opening[:ends[-1].end()] if ends and len(opening[:ends[-1].end()].split()) >= 45 else opening + '…'
+    return {'d': text, 'descriptionWikipediaId': page_id, 'year': year(published),
+            'metadataUrl': 'https://en.wikipedia.org/?curid=' + page_id}
+
+
 def apply_candidates(book, fields):
+    previous = book.get('d')
     merge(book, {field: value for field, value in fields.items()
                  if field in FIELDS and value and (field != 'd' or len(value.split()) >= 45)})
+    if book.get('d') != previous:
+        if fields.get('descriptionWikipediaId'):
+            book['descriptionWikipediaId'] = fields['descriptionWikipediaId']
+        else:
+            book.pop('descriptionWikipediaId', None)
 
 
 def automatic_pass(catalogs, records, args):
@@ -418,6 +582,12 @@ def automatic_pass(catalogs, records, args):
 
     providers = {name: Source(name, delay, args.offline) for name, delay in
                  [('apple-isbn', 3.2), ('openlibrary', 1.1), ('google', 1.1)]}
+    cmu_index = cmu_summaries(args.cmu_archive)
+    dump_index, dump_authors = open_library_dump(args.ol_works, args.ol_authors, queue)
+    # Edition requests share the Open Library host budget. Run the batch phase
+    # before work searches instead of issuing them concurrently.
+    edition_source = Source('openlibrary-editions', 1.1, args.offline or not args.ol_editions)
+    edition_index = open_library_editions(queue, edition_source)
     apple_index = index_titles((item for provider in ('apple', 'apple-isbn')
                                 for data in cached_responses(provider)
                                 for item in data.get('results', []) if item.get('kind') == 'ebook'),
@@ -448,11 +618,13 @@ def automatic_pass(catalogs, records, args):
                 book[field] = ''
         if not short(book.get('d') or '') and any(short(row.get('d') or '') for _, row in rows):
             book['d'] = ''
-        results = {}
+        results = {'openlibrary_dump': match_dump(book, dump_index, dump_authors)}
         if book.get('author'):
             title = tuple(tokens(book['title']))
             results['openlibrary'] = open_library(
                 book, providers['openlibrary'], automatic=True, indexed_docs=ol_index.get(title, ()))
+            results['openlibrary_edition'] = match_edition(book, edition_index)
+            results['cmu'] = match_cmu(book, cmu_index)
             results['apple'] = apple_matches.get(id(book)) or apple_match(
                 book, apple_index.get(title, []), automatic=True)
         if (book.get('author') or cover_isbn(book)) and (GOOGLE_KEY or args.offline):
@@ -509,8 +681,14 @@ def main():
     parser.add_argument('--results', type=Path, help='Write candidate changes as JSONL for review')
     parser.add_argument('--apply', action='store_true', help='Write catalog changes in auto mode')
     parser.add_argument('--offline', action='store_true', help='Read cached responses only')
+    parser.add_argument('--ol-editions', action='store_true', help='Fetch Open Library editions in ISBN batches')
+    parser.add_argument('--ol-works', type=Path, help='Use an Open Library works dump (.txt.gz)')
+    parser.add_argument('--ol-authors', type=Path, help='Use the corresponding author dump (.txt.gz)')
+    parser.add_argument('--cmu-archive', type=Path, help='Use the CMU Book Summary Dataset tar.gz in auto mode')
     parser.add_argument('--audit', action='store_true', help='Count catalog gaps without lookups')
     args = parser.parse_args()
+    if bool(args.ol_works) != bool(args.ol_authors):
+        parser.error('--ol-works and --ol-authors must be provided together')
     if args.limit is not None and args.limit <= 0:
         parser.error('--limit must be positive')
     catalogs = read_catalog()

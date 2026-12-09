@@ -194,6 +194,20 @@
       const query = new URLSearchParams({ title: b.title, author: b.author || '' });
       metadataLink.href = savedMetadataUrl || 'https://openlibrary.org/search?' + query;
       metadataLink.textContent = savedMetadataUrl ? 'Publication details' : 'Look up this book on Open Library';
+      metadata.querySelector('#bv-description-credit')?.remove();
+      const wikipediaId = (b.d ? b : pick)?.descriptionWikipediaId;
+      if (/^[1-9][0-9]*$/.test(wikipediaId || '')) {
+        const credit = document.createElement('div');
+        credit.id = 'bv-description-credit';
+        const source = document.createElement('a');
+        source.href = 'https://en.wikipedia.org/?curid=' + wikipediaId;
+        source.textContent = 'Plot excerpt from Wikipedia via the CMU Book Summary Dataset';
+        const license = document.createElement('a');
+        license.href = 'https://creativecommons.org/licenses/by-sa/3.0/us/';
+        license.textContent = 'CC BY-SA 3.0 US';
+        credit.append(source, ' · ', license);
+        metadata.append(credit);
+      }
       document.getElementById('bv-recs-heading').hidden = !recs.length;
       document.getElementById('bv-picks').hidden = !pick;
       document.getElementById('bv-recommendations').hidden = !recs.length && !pick;

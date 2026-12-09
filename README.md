@@ -43,6 +43,17 @@ python scripts/enrich-catalog.py --audit
 
 Set `GOOGLE_BOOKS_API_KEY` to include Google Books in an online run. Use `--limit 100` for a pilot. Omit `--offline` to fetch live results and add `--apply` to update the catalog files. Auto mode matches the full title and author for search results, requires ISBN evidence for Google Books covers and edition years, and preserves existing metadata. It replaces a brief description only when Open Library supplies a substantially longer one. Google Books and Apple Books description candidates are included in the review report.
 
+For bulk descriptions, download the works and authors exports from [Open Library’s data dumps](https://openlibrary.org/developers/dumps) and the [CMU Book Summary Dataset](https://www.cs.cmu.edu/~dbamman/booksummaries.html). Keep the archives outside version control and pass them directly to the script.
+
+```sh
+python scripts/enrich-catalog.py --source auto --ol-editions --results .tmp-metadata/catalog-review.jsonl
+python scripts/enrich-catalog.py --source auto --offline --apply \
+  --ol-works .tmp-metadata/ol-works.txt.gz --ol-authors .tmp-metadata/ol-authors.txt.gz \
+  --cmu-archive .tmp-metadata/booksummaries.tar.gz --results .tmp-metadata/catalog-applied.jsonl
+```
+
+The archives are streamed locally. Open Library dump matches require a matching work title and author record. CMU plot excerpts are credited on the book page and retain the dataset’s [CC BY-SA 3.0 US license](https://creativecommons.org/licenses/by-sa/3.0/us/).
+
 The personal PDF shelf has its own setup instructions on the [`main` branch](https://github.com/abhijitdalal26/bookshelf/tree/main).
 
 ## Credits

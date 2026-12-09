@@ -92,10 +92,11 @@ window.ABHIJIT_PICKS = [
     "title": "Blink the power of thinking without thinking",
     "author": "Malcolm Gladwell",
     "year": "2005",
-    "cover": "",
-    "d": "Malcolm Gladwell explores how quick, instinctive judgments work, when they are accurate and when they mislead us. He uses stories from psychology research, art, medicine and policing to illustrate the idea of thin-slicing.",
+    "cover": "https://covers.openlibrary.org/b/id/14421850-L.jpg?default=false",
+    "d": "The author describes the main subject of his book as \"thin-slicing\": our ability to gauge what is really important from a very narrow period of experience. In other words, this is an idea that spontaneous decisions are often as good as—or even better than—carefully planned and considered ones. Gladwell draws on examples from science, advertising, sales, medicine, and popular music to reinforce his ideas.",
     "category": "Self Help",
-    "metadataUrl": "https://www.littlebrown.com/titles/malcolm-gladwell/blink/9780316010665/"
+    "metadataUrl": "https://www.littlebrown.com/titles/malcolm-gladwell/blink/9780316010665/",
+    "descriptionWikipediaId": "1401714"
   },
   {
     "key": "abhijit-fb5abcf581c87a18",
@@ -113,7 +114,7 @@ window.ABHIJIT_PICKS = [
     "author": "Trevor Noah",
     "year": 2016,
     "cover": "https://covers.openlibrary.org/b/id/8294078-M.jpg",
-    "d": "Trevor Noah recounts growing up mixed-race in apartheid and post-apartheid South Africa, when his birth was literally illegal. Told through funny and often painful stories, it centers on his resourceful mother and the way language and humor helped him navigate his surroundings.",
+    "d": "Born a Crime is the story of a mischievous young boy who grows into a restless young man as he struggles to find himself in a world where he was never supposed to exist. It is also the story of that young man’s relationship with his fearless, rebellious, and fervently religious mother—his teammate, a woman determined to save her son from the cycle of poverty, violence, and abuse that would ultimately threaten her own life. The stories collected here are by turns hilarious, dramatic, and deeply affecting. Whether subsisting on caterpillars for dinner during hard times, being thrown from a moving car during an attempted kidnapping, or just trying to survive the life-and-death pitfalls of dating in high school, Trevor illuminates his curious world with an incisive wit and unflinching honesty. His stories weave together to form a moving and searingly funny portrait of a boy making his way through a damaged world in a dangerous time, armed only with a keen sense of humor and a mother’s unconventional, unconditional love.",
     "category": "Biography",
     "metadataUrl": "https://openlibrary.org/works/OL17824318W"
   },
@@ -133,7 +134,7 @@ window.ABHIJIT_PICKS = [
     "author": "David Goggins",
     "year": 2018,
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/67/32/aa/6732aaaa-32c8-f113-9e94-7a987d8191ce/9781544512266.jpg/1000x1000bb.jpg",
-    "d": "David Goggins, a former Navy SEAL and ultramarathon runner, recounts a childhood marked by abuse and poverty and his path to extreme physical and mental toughness. Each chapter ends with a challenge, and the tone is intense and blunt.",
+    "d": "For David Goggins, childhood was a nightmare--poverty, prejudice, and physical abuse colored his days and haunted his nights. But through self-discipline, mental toughness, and hard work, Goggins transformed himself from a depressed, overweight young man with no future into a US Armed Forces icon and one of the world's top endurance athletes. The only man in history to complete elite training as a Navy SEAL, Army Ranger, and Air Force tactical air controller, he went on to set records in numerous endurance events, inspiring Outside magazine to name him the Fittest (Real) Man in America. In Can't Hurt Me, he shares his astonishing life story and reveals that most of us tap into only 40 percent of our capabilities. Goggins calls this The 40% Rule, and his story illuminates a path that anyone can follow to push past pain, demolish fear, and reach their full potential.",
     "category": "Self Help",
     "metadataUrl": "https://openlibrary.org/works/OL18108064W"
   },
@@ -270,7 +271,7 @@ window.ABHIJIT_PICKS = [
     "author": "Cal Newport",
     "year": 2016,
     "cover": "https://covers.openlibrary.org/b/id/7988607-M.jpg",
-    "d": "Cal Newport argues that the ability to focus without distraction on demanding work is becoming rare and valuable. The book first makes the case, then gives rules for building deep work habits, limiting shallow tasks and reducing distraction.",
+    "d": "One of the most valuable skills in our economy is becoming increasingly rare. If you master this skill, you'll achieve extraordinary results. Deep work is the ability to focus without distraction on a cognitively demanding task. It's a skill that allows you to quickly master complicated information and produce better results in less time. Deep work will make you better at what you do and provide the sense of true fulfillment that comes from craftsmanship. In short, deep work is like a super power in our increasingly competitive twenty-first century economy. And yet, most people have lost the ability to go deep-spending their days instead in a frantic blur of e-mail and social media, not even realizing there's a better way. In DEEP WORK, author and professor Cal Newport flips the narrative on impact in a connected age. Instead of arguing distraction is bad, he instead celebrates the power of its opposite. Dividing this book into two parts, he first makes the case that in almost any profession, cultivating a deep work ethic will produce massive benefits.",
     "category": "Self Help",
     "metadataUrl": "https://openlibrary.org/works/OL17713267W"
   },
@@ -289,7 +290,7 @@ window.ABHIJIT_PICKS = [
     "author": "Brian Tracy",
     "year": 2001,
     "cover": "https://covers.openlibrary.org/b/id/847534-M.jpg",
-    "d": "Brian Tracy offers 21 short, practical methods for beating procrastination and managing time. The central idea is to do your hardest, most important task first, with tips on planning, priorities and focus.",
+    "d": "There just isn't enough time for everything on our to-do list—and there never will be. Successful people don't try to do everything. They learn to focus on the most important tasks and make sure those get done. They eat their frogs. There's an old saying that if the first thing you do each morning is eat a live frog, you'll have the satisfaction of knowing you're done with the worst thing you'll have to do all day. For Tracy, eating a frog is a metaphor for tackling your most challenging task—but also the one that can have the greatest positive impact on your life. Eat That Frog! — Snapshots shows you how to organize each day so you can zero in on these critical tasks and accomplish them efficiently and effectively.",
     "category": "Self Help",
     "metadataUrl": "https://openlibrary.org/works/OL2392324W"
   },
@@ -338,7 +339,7 @@ window.ABHIJIT_PICKS = [
     "author": "Matthew Perry",
     "year": "2022",
     "cover": "https://covers.openlibrary.org/b/id/13133707-L.jpg?default=false",
-    "d": "Matthew Perry's memoir covers his life as an actor best known for Friends, and his long struggle with addiction to alcohol and opioids. It is told frankly and with dark humor, moving between his fame, health crises and attempts at recovery.",
+    "d": "“Hi, my name is Matthew, although you may know me by another name. My friends call me Matty.” So begins the riveting story of acclaimed actor Matthew Perry, taking us along on his journey from childhood ambition to fame to addiction and recovery in the aftermath of a life-threatening health scare. Before the frequent hospital visits and stints in rehab, there was five-year-old Matthew, who traveled from Montreal to Los Angeles, shuffling between his separated parents; fourteen-year-old Matthew, who was a nationally ranked tennis star in Canada; twenty-four-year-old Matthew, who nabbed a coveted role as a lead cast member on the talked-about pilot then called Friends Like Us... and so much more. In an extraordinary story that only he could tell—and in the heartfelt, hilarious, and warmly familiar way only he could tell it—Matthew Perry lays bare the fractured family that raised him (and also left him to his own devices), the desire for recognition that drove him to fame, and the void inside him that could not be filled even by his greatest dreams coming true.",
     "category": "Biography",
     "metadataUrl": "https://openlibrary.org/works/OL26911224W"
   },
@@ -843,7 +844,7 @@ window.ABHIJIT_PICKS = [
     "author": "Adam Smith",
     "year": 1776,
     "cover": "https://covers.openlibrary.org/b/id/12816911-M.jpg",
-    "d": "Adam Smith's 1776 foundational work of economics examines how nations create wealth, covering division of labor, markets, prices, trade, taxation and the role of government. It is a long, dense eighteenth-century treatise rather than a modern business book.",
+    "d": "Adam Smith's The Wealth of Nations was recognized as a landmark of human thought upon its publication in 1776. As the first scientific argument for the principles of political economy, it is the point of departure for all subsequent economic thought. Smith's theories of capital accumulation, growth, and secular change, among others, continue to be influential in modern economics. This reprint of Edwin Cannan's definitive 1904 edition of The Wealth of Nations includes Cannan's famous introduction, notes, and a full index, as well as a new preface written especially for this edition by the distinguished economist George J. Stigler. Mr. Stigler's preface will be of value for anyone wishing to see the contemporary relevance of Adam Smith's thought.",
     "category": "Business",
     "metadataUrl": "https://openlibrary.org/works/OL76827W"
   },
