@@ -26,6 +26,55 @@
       : fallback;
   }
 
+  const inkPoints = [[150, 330, 0], [340, 600, 120], [250, 120, 220], [90, 760, 300],
+    [400, 250, 360], [260, 860, 420], [230, 470, 180]];
+
+  function revealCover(box, book, animate, signal) {
+    box.innerHTML = coverHTML(book, 'eager');
+    if (!animate || !book.cover) return;
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 474 711');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Cover of ' + book.title);
+    svg.innerHTML = `
+      <defs>
+        <filter id="bv-ink-distortion" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+          <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="bv-ink-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1111">
+          <g filter="url(#bv-ink-distortion)" fill="#fff" transform="scale(1 .79)">
+            ${inkPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0"/>`).join('')}
+          </g>
+        </mask>
+      </defs>
+      <image width="474" height="711" preserveAspectRatio="xMidYMid meet" mask="url(#bv-ink-mask)"/>`;
+    const image = svg.querySelector('image');
+    image.addEventListener('error', () => {
+      if (!signal.aborted) box.innerHTML = coverHTML({ ...book, cover: '' });
+    }, { once: true });
+    image.setAttribute('href', book.cover);
+    box.replaceChildren(svg);
+
+    const circles = svg.querySelectorAll('circle');
+    const start = performance.now() + 520;
+    const finish = start + 1250 + Math.max(...inkPoints.map(point => point[2]));
+    function draw(now) {
+      if (signal.aborted || !svg.isConnected) return;
+      if (now >= finish) {
+        box.innerHTML = coverHTML(book, 'eager');
+        return;
+      }
+      circles.forEach((circle, index) => {
+        const progress = Math.max(0, Math.min(1, (now - start - inkPoints[index][2]) / 1250));
+        circle.setAttribute('r', 720 * (1 - (1 - progress) ** 3));
+      });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
   function bookCard(book) {
     return `<a class="book-card" href="#book/${esc(book.key)}" data-book="${esc(book.key)}">
       <div class="cov">${coverHTML(book)}</div>
@@ -110,6 +159,7 @@
     document.getElementById('bv-close').textContent = grid ? '← Back to books' : '← Back to shelf';
     let metadataRequest;
     let reveal;
+    let coverReveal;
     let opener;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -117,13 +167,15 @@
       const b = bookByKey[key]; if (!b) return;
       metadataRequest?.abort();
       reveal?.cancel();
+      coverReveal?.abort();
       opener = document.activeElement;
       const animate = !!origin && !reducedMotion.matches;
       view.classList.toggle('from-cover', animate);
       const pick = picksByKey.get(key);
       const recs = (recsByBook[key] || []).slice().sort((a, b2) => (b2.q ? 1 : 0) - (a.q ? 1 : 0));
       const cover = document.getElementById('bv-cover');
-      cover.innerHTML = coverHTML({ ...b, cover: b.cover || pick?.cover }, 'eager');
+      coverReveal = new AbortController();
+      revealCover(cover, { ...b, cover: b.cover || pick?.cover }, animate, coverReveal.signal);
       document.getElementById('bv-title').textContent = b.title;
       document.getElementById('bv-author').textContent = b.author || '';
       document.getElementById('bv-year').textContent = b.year || pick?.year || '';
@@ -203,6 +255,7 @@
     function closeBook() {
       metadataRequest?.abort();
       reveal?.cancel();
+      coverReveal?.abort();
       view.classList.remove('shown');
       view.inert = true;
       view.setAttribute('aria-hidden', 'true');
