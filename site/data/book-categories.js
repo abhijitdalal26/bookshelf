@@ -25,6 +25,7 @@ const topicGroups = {
   'Comics & Graphic Novels': 'Comics',
   'Law': 'Law',
   'Poetry & Drama': 'Poetry|Drama',
+  'General Nonfiction': 'General Nonfiction|Essays|Travel & Geography|Humor|Philanthropy|Society|Health & Wellness',
 };
 const broadTopic = new Map(Object.entries(topicGroups).flatMap(([group, topics]) =>
   topics.split('|').map(topic => [topic, group])));
