@@ -389,6 +389,11 @@
     render();
   }
   search.addEventListener("input", applyFilters);
+  matchMedia("(max-width: 767px)").addEventListener("change", ({ matches }) => {
+    if (!matches || !search.value) return;
+    search.value = "";
+    applyFilters();
+  });
   import("./data/book-categories.js").then(({ categoryForBook }) => {
     const categoriesByKey = new Map(allBooks.map(book => [book.key, categoryForBook(book)]));
     categoryFor = book => categoriesByKey.get(book.key) || "";
